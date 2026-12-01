@@ -1,6 +1,6 @@
 # ICA0024 Infrastructure as Code
 
-## Understanding check for Lectures 1 to 10
+## Understanding check for Lectures 1 to 11
 
 **Name:** ____________________  **Date:** ____________________
 
@@ -918,3 +918,95 @@ A team manages shared cloud resources with provisioning code in Git. The securit
 - B. A hosted pipeline applies each commit to the main branch, using cloud credentials stored as secrets in the CI/CD service.
 - C. Engineers plan and apply from their laptops with personal credentials and paste the output into the pull request afterwards.
 - D. A server applies each direct commit to the main branch at once, so that no pull request review slows the engineers down.
+
+## Lecture 11 Monitoring as code and service level objectives
+
+### L11 Q1 Dashboards and alerts as artifacts — 1 mark
+
+In most monitoring products, dashboards and alert rules are JSON or YAML objects managed through the product's API. What follows for a team that manages its infrastructure as code?
+
+- A. They are best left to the monitoring product's interface, because visual layouts cannot be reviewed as code
+- B. They can be versioned, reviewed, and delivered as code together with the application and infrastructure
+- C. They can be codified only with the monitoring vendor's own tool, never with general provisioning tools
+- D. Dashboards can be codified, but alert rules must stay manual because they react to live conditions
+
+### L11 Q2 No metrics from a new application — 1 mark
+
+A team runs a metrics server and a dashboard tool. Its own infrastructure metrics appear, but a newly deployed application shows no application metrics at all. What is most likely missing?
+
+- A. Additional storage for the metrics server, which drops new series once its disk is half full
+- B. A dashboard generated for the application, because metrics are collected only for displayed panels
+- C. A dedicated metrics server for the application, because one server cannot collect from several sources
+- D. Metrics exposed by the application, for example through its framework's library on an extra endpoint
+
+### L11 Q3 Metrics as write-once data — 1 mark
+
+Why are metric stores optimized for writing each data point once and reading it many times?
+
+- A. Each data point records a measured value at one moment, so it is never overwritten and is mostly read in aggregate.
+- B. Each data point is deleted as soon as a dashboard has displayed it, so the store never needs to read it twice.
+- C. Each metric keeps only its latest value, which is overwritten in place every time a new measurement arrives.
+- D. Each write is charged by the cloud provider, so the store limits how often an application may send values.
+
+### L11 Q4 Metrics from short-lived jobs — 1 mark
+
+A metrics server collects metrics by regularly scraping an endpoint on each running application. A nightly batch job runs for only a few minutes. How can its metrics still be collected?
+
+- A. By keeping the batch job running all day, so that its endpoint is always there to be scraped
+- B. By relying on the metrics server, which learns the job's schedule and scrapes it while it runs
+- C. By having the job push its metrics to a gateway, which the metrics server then scrapes
+- D. By writing the metrics into the job's log file, which the metrics server reads as time series
+
+### L11 Q5 Two views of the same system — 2 marks
+
+A team builds two dashboards for its web shop: one following the RED method and one following the USE method. Which description of the two views is correct?
+
+- A. RED covers servers and disks, while USE covers how users experience each request to the service.
+- B. RED shows how users experience a service; USE shows which resource, such as a full pool, is the bottleneck.
+- C. RED and USE show the same metrics, but USE is used only for batch jobs rather than web services.
+- D. RED shows business metrics such as revenue, while USE shows every technical metric of the system.
+
+### L11 Q6 Who defines business dashboards — 2 marks
+
+A web shop needs dashboards that show orders per minute, revenue, and the latency of each payment provider. Which approach fits best?
+
+- A. People who know the business logic define them as code, delivered and versioned together with the application.
+- B. The operations team designs them by hand in the dashboard tool after each release, as for any other server.
+- C. The platform team derives them from CPU and memory metrics, which reflect the business load closely enough.
+- D. Nobody defines them in advance; the team builds panels during incidents, when it knows what it needs.
+
+### L11 Q7 Spending the error budget — 2 marks
+
+A service's indicator is the share of requests answered without a server error, and its objective is 99.5% of good requests over 30 days. What is its error budget, and what should happen when it is used up?
+
+- A. 99.5% of the requests may fail; when that share is reached, the contract's penalties apply automatically
+- B. 0.5% of each day's requests may fail; the budget resets every midnight, so a bad day has no further effect
+- C. 0.5% of the requests may fail; once they have, the team raises the objective so that alerts stop firing
+- D. 0.5% of the requests over 30 days may fail; once spent, feature work stops and the team focuses on reliability
+
+### L11 Q8 Objectives and agreements — 2 marks
+
+A small company promises a customer, in a contract, 99% availability per month with a refund if it is missed. Its engineers also want an internal target. Which arrangement fits best?
+
+- A. An internal objective looser than the contract, so that the team is not alerted for small outages
+- B. Five nines for both the objective and the contract, so that the customer never sees any downtime
+- C. An internal objective stricter than the contract, so that the team reacts before the contract is broken
+- D. No internal objective at all, because the contract already defines everything the team must measure
+
+### L11 Q9 Dashboards that miss the outage — 4 marks
+
+An organization runs a system of ten servers. It alerts on the disk, CPU, and memory of every server, so the team receives many alarms, such as a disk filling up every Sunday night while a normal batch job runs. Last month customers reported an outage before any dashboard turned red: after a firewall change the application could not reach its database, while CPU and memory looked fine. Which redesign fits best?
+
+- A. Add more per-server alerts with lower thresholds, so that the next problem triggers an alarm earlier.
+- B. Mute all alerts outside office hours, so that the team only reviews alarms when it can act on them.
+- C. Let the operations team own all dashboards, since it can see every server's resources most directly.
+- D. Show and alert on system health along the critical path users depend on, and keep server metrics for diagnosis.
+
+### L11 Q10 Alerting on the error budget — 4 marks
+
+A service has an objective of 99.5% good requests over 30 days. Its only alert fires when the error rate over the last five minutes exceeds 0.5%. It pages the team for brief glitches that hardly touch the budget, and it fires and clears so often that the team has started to ignore it. Which alerting design fits best?
+
+- A. Raise the threshold to 5% over five minutes, so that only large spikes in the error rate page the team.
+- B. Replace the alert with CPU and memory alerts on each server, since they show load before errors appear.
+- C. Alert on how fast the budget is spent, over a long and a short window together: fast burns page, slow ones open a ticket.
+- D. Check the objective once at the end of each 30-day period and discuss any missed target in a team review.

@@ -4,9 +4,9 @@ Self-check page for students on GitHub Pages: https://infra-as-code-ica0024-talt
 
 **Work in progress.** Questions and grading guidance are open to revision. Exports pass local validation; a live Moodle import still needs review.
 
-English assessments for Infrastructure as Code lectures 1 to 10, grounded in the lecture recordings, their transcripts, and the concept slides from the course Miro board. All questions were rechecked in November 2026 against per-lecture analyses of the recordings; Lectures 4 to 10 are newer drafts for instructor review. Questions assess principles, design choices, and codebase organization; they require no code reading, commands, tool syntax, or access to demo repositories.
+English assessments for Infrastructure as Code lectures 1 to 11, grounded in the lecture recordings, their transcripts, and the concept slides from the course Miro board. All questions were rechecked in November 2026 against per-lecture analyses of the recordings; Lectures 4 to 11 are newer drafts for instructor review. Questions assess principles, design choices, and codebase organization; they require no code reading, commands, tool syntax, or access to demo repositories.
 
-Each lecture contains **10 single-answer multiple-choice questions worth 20 marks**, including two practical scenarios. Q1-Q4 carry 1 mark each, Q5-Q8 carry 2, and Q9-Q10 carry 4. Every question has four choices and exactly one correct answer. Lecture 9 has 9 questions and 18 marks (Q5-Q7 carry 2, Q8-Q9 carry 4). There are 99 questions and 198 marks overall, with no free-response questions. The term **infrastructure pillars** is used throughout.
+Each lecture contains **10 single-answer multiple-choice questions worth 20 marks**, including two practical scenarios. Q1-Q4 carry 1 mark each, Q5-Q8 carry 2, and Q9-Q10 carry 4. Every question has four choices and exactly one correct answer. Lecture 9 has 9 questions and 18 marks (Q5-Q7 carry 2, Q8-Q9 carry 4). There are 109 questions and 218 marks overall, with no free-response questions. The term **infrastructure pillars** is used throughout.
 
 ## Files
 
@@ -22,6 +22,7 @@ Each lecture contains **10 single-answer multiple-choice questions worth 20 mark
 | 8: Module versioning and interface design | [XML](moodle/lecture-08.xml) |
 | 9: GitOps, pipelines, and team workflows | [XML](moodle/lecture-09.xml) |
 | 10: GitOps delivery and Kubernetes as a control plane | [XML](moodle/lecture-10.xml) |
+| 11: Monitoring as code and service level objectives | [XML](moodle/lecture-11.xml) |
 
 The editable sources are [Student_questionnaire.md](source/Student_questionnaire.md) and [Answer_key.md](source/Answer_key.md). The [source map](source/Source_map.md) records lecture review windows and the concepts applied in each scenario. [data/questions.json](data/questions.json) provides the same question IDs, choices, correct answers, points, and marking guidance in a structured form, generated with the self-check page.
 
@@ -41,7 +42,7 @@ The glossary has moved to the separate [ICA0024 glossary repository](https://git
 
 1. Open the course's **Question bank**, then use its **Questions** dropdown to select **Import**.
 2. Select **Moodle XML format** and upload one XML file. Enable **Get category from file** if offered. Repeat for the other lectures.
-3. Confirm 10 questions in each `ICA0024 / Lecture 01` to `Lecture 08` category and in `Lecture 10`, and 9 in `Lecture 09`. Preview all questions and choices, including the scenarios.
+3. Confirm 10 questions in each `ICA0024 / Lecture 01` to `Lecture 08` category and in `Lecture 10` and `Lecture 11`, and 9 in `Lecture 09`. Preview all questions and choices, including the scenarios.
 4. Add a **Quiz** activity for each lecture and add its 10 questions from the question bank. Importing questions alone does not create a student-facing quiz. Set the quiz maximum grade to 20 (18 for Lecture 9) if you want it to match the question marks.
 5. Configure availability, attempts, and review settings. Preview an attempt before making it available to students.
 

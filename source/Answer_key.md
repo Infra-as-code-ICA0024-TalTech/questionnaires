@@ -1,8 +1,8 @@
 # ICA0024 Infrastructure as Code
 
-## Answer key and marking guidance for Lectures 1 to 10
+## Answer key and marking guidance for Lectures 1 to 11
 
-**Instructor copy.** The student questionnaire contains 99 single-answer multiple-choice questions, 10 per lecture worth **20 marks** each, except Lecture 9 with 9 questions worth **18 marks**. In each lecture, Q1-Q4 carry 1 mark each, Q5-Q8 carry 2, and Q9-Q10 carry 4; in Lecture 9, Q5-Q7 carry 2 and Q8-Q9 carry 4. Scenarios also use multiple-choice answers.
+**Instructor copy.** The student questionnaire contains 109 single-answer multiple-choice questions, 10 per lecture worth **20 marks** each, except Lecture 9 with 9 questions worth **18 marks**. In each lecture, Q1-Q4 carry 1 mark each, Q5-Q8 carry 2, and Q9-Q10 carry 4; in Lecture 9, Q5-Q7 carry 2 and Q8-Q9 carry 4. Scenarios also use multiple-choice answers.
 
 Award the full question value for the correct choice and zero otherwise, with no negative marking. Explanations below provide feedback; students do not submit free-form answers. Questions assess principles, responsibilities, and design trade-offs without requiring product syntax. The [source map](Source_map.md) identifies the lecture concepts behind each question. Any pass threshold should follow the course assessment policy.
 
@@ -422,6 +422,48 @@ The Kubernetes control plane is extensible: tools such as Crossplane install pro
 
 This is pull request automation, as provided by Atlantis. The automation server, not the hosted CI/CD service, holds the cloud credentials; it observes the repository, plans each pull request, and applies it when someone asks in a pull request comment, which turns the push model into a pull model. The pull request then records who did what and why, together with every plan and apply log, and the lock on the project stops a second pull request from planning the same stack until the first is finished. The hosted CI/CD service can still run formatting, validation, and linting checks. Storing credentials in the CI/CD service breaks the security rule, laptop runs leave an incomplete record, and the server reacts only to pull requests, not to direct commits.
 
+## Lecture 11 Monitoring as code and service level objectives
+
+### L11 Q1 Answer B — 1 mark
+
+Dashboards, alert rules, and service level objectives are just another artifact, delivered together with server, cloud, and application configuration. General tools can manage them: Ansible has a Grafana collection with tasks for dashboards and alert notification policies, and the Terraform Grafana provider covers even more of the monitoring stack. Dashboards are often designed in the product's interface first and then codified, so the interface is a design aid rather than the source of truth, and alert rules are API objects like dashboards.
+
+### L11 Q2 Answer D — 1 mark
+
+Nothing can be monitored unless it exposes metrics. Application frameworks usually include a component that publishes the collected metrics on an extra endpoint, which a Prometheus server or an OpenTelemetry collector then gathers; otherwise a separate component must convert application data into metrics. Deciding which metrics to expose is the developer's responsibility. Storage, generated dashboards, or a dedicated server do not help when the application exposes nothing.
+
+### L11 Q3 Answer A — 1 mark
+
+A metric is a name, a value, a timestamp, and labels describing where it came from. It records what was measured at that moment, so there is no reason to overwrite it later; time-series databases such as Prometheus are therefore optimized for writing once and reading many times, usually in aggregated form, for example as a rate or a sum per node. The same holds for logs. Metrics are kept as history, not deleted after display or reduced to their latest value.
+
+### L11 Q4 Answer C — 1 mark
+
+A server that scrapes endpoints cannot know when a short-lived batch or cron job is running, so the flow is reversed: the job pushes its metrics to a push gateway, part of the Prometheus setup, and the server scrapes the gateway. The metrics of short-lived workloads then end up in the same store as all others. Keeping the job alive only for monitoring wastes resources, and log files are not read as metrics.
+
+### L11 Q5 Answer B — 2 marks
+
+RED (rate, errors, duration) describes a request-driven service as its users experience it: how busy it is, how many requests fail, and how long they wait. USE (utilization, saturation, errors) is applied to each resource, such as CPU, a worker pool, or a database connection pool: how busy it is, how close it is to its capacity, and which errors it shows. RED tells you that users suffer, USE helps find which resource is the cause, and between them they cover the four golden signals: latency, traffic, errors, and saturation. What counts as an error depends on the view, and business metrics are a separate concern.
+
+### L11 Q6 Answer A — 2 marks
+
+Technical dashboards are easy for anyone to build, but only people who understand the business logic, usually the developers, can define dashboards that make sense from a business perspective, such as transactions, users, or revenue. Such dashboards are increasingly distributed together with the application as code, as JSON or generated from a general-purpose language such as Python, whose functions can be reused across repositories. Hand-made dashboards drift and are lost between releases, CPU and memory do not show the business, and dashboards built during an incident come too late.
+
+### L11 Q7 Answer D — 2 marks
+
+The indicator is good events divided by all events, here requests without a server error (5xx), and the objective is a target for that indicator over a long period. The error budget is the remaining 0.5% of the requests over the 30 days, roughly 3.6 hours of full outage. Errors will happen; while the budget lasts, the team can keep delivering features, but once it is spent, feature work stops and the team focuses on reliability. Penalties belong to an agreement, not an objective, and raising the target to silence alerts defeats its purpose.
+
+### L11 Q8 Answer C — 2 marks
+
+A service level agreement is a contract with consequences; a service level objective is an internal target, which is easier to work with because missing it is not a breach. Setting the objective stricter than the agreement, for example 99.5% against 99%, gives the team a warning and time to react before the contract is broken. Each additional nine requires more automation, redundancy, and self-healing; five nines allows only a few minutes of downtime a year and is rarely worth its cost, whereas two or three nines are reasonable for most systems.
+
+### L11 Q9 Answer D — 4 marks
+
+Dashboards must show what the system needs to be alive from the end user's point of view, including its critical dependencies such as the database connection; showing healthy CPU and memory while users cannot buy anything only shows data, not reality. If customers call before the dashboard turns red, the dashboard has failed. Alerts on every server's resources cause alert overload and false alarms, such as a disk that fills during a normal batch job, and hide the one signal that the system is degrading. Thinking in systems means alerting on symptoms users feel at the system level and using per-server metrics to find the cause. More or muted per-server alerts and operations-only dashboards keep the same blind spot.
+
+### L11 Q10 Answer C — 4 marks
+
+The burn rate measures how fast the error budget is spent: a burn rate of 1 uses up exactly the whole budget at the end of the window, while 14.4 spends 2% of a 30-day budget in one hour. Multi-window alerts page only when both a long window, such as an hour, and a short window, such as five minutes, show a fast burn, and open a ticket when a slower burn persists over longer windows. The long window confirms that budget is really being lost, and the short window lets the alert stop soon after the problem is fixed. A higher fixed threshold misses slow but costly leaks, resource alerts describe causes rather than symptoms users feel, and a monthly review reacts far too late.
+
 ## Interpreting the results
 
 | Questions | Understanding to revisit |
@@ -441,5 +483,6 @@ This is pull request automation, as provided by Atlantis. The automation server,
 | L8 | Module versioning, releases, and interface design |
 | L9 | GitOps principles, pull and push delivery, cross-team pull requests, pipelines as guardrails, and repository ownership |
 | L10 | Managed clusters from modules, GitOps agents configured as code, the Kubernetes control plane, controllers and operators, central policy, queued push pipelines, and pull request automation |
+| L11 | Monitoring as code, exposing and storing metrics, RED and USE views, business dashboards, SLIs, SLOs, SLAs, error budgets, and alerting on system health |
 
 For an oral follow-up, change one assumption in a scenario and ask the student to explain how the design or outcome changes. Assess transferable reasoning rather than recall of a command or a demo file.

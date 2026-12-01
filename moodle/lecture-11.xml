@@ -1,0 +1,634 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/ICA0024/Lecture 11</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L11 Q1 Dashboards and alerts as artifacts</text>
+    </name>
+    <idnumber>L11-Q1</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>In most monitoring products, dashboards and alert rules are JSON or YAML objects managed through the product's API. What follows for a team that manages its infrastructure as code?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Dashboards, alert rules, and service level objectives are just another artifact, delivered together with server, cloud, and application configuration. General tools can manage them: Ansible has a Grafana collection with tasks for dashboards and alert notification policies, and the Terraform Grafana provider covers even more of the monitoring stack. Dashboards are often designed in the product's interface first and then codified, so the interface is a design aid rather than the source of truth, and alert rules are API objects like dashboards.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>They are best left to the monitoring product's interface, because visual layouts cannot be reviewed as code</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>They can be versioned, reviewed, and delivered as code together with the application and infrastructure</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>They can be codified only with the monitoring vendor's own tool, never with general provisioning tools</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Dashboards can be codified, but alert rules must stay manual because they react to live conditions</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-11</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L11 Q2 No metrics from a new application</text>
+    </name>
+    <idnumber>L11-Q2</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A team runs a metrics server and a dashboard tool. Its own infrastructure metrics appear, but a newly deployed application shows no application metrics at all. What is most likely missing?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Nothing can be monitored unless it exposes metrics. Application frameworks usually include a component that publishes the collected metrics on an extra endpoint, which a Prometheus server or an OpenTelemetry collector then gathers; otherwise a separate component must convert application data into metrics. Deciding which metrics to expose is the developer's responsibility. Storage, generated dashboards, or a dedicated server do not help when the application exposes nothing.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Additional storage for the metrics server, which drops new series once its disk is half full</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>A dashboard generated for the application, because metrics are collected only for displayed panels</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>A dedicated metrics server for the application, because one server cannot collect from several sources</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Metrics exposed by the application, for example through its framework's library on an extra endpoint</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-11</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L11 Q3 Metrics as write-once data</text>
+    </name>
+    <idnumber>L11-Q3</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>Why are metric stores optimized for writing each data point once and reading it many times?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>A metric is a name, a value, a timestamp, and labels describing where it came from. It records what was measured at that moment, so there is no reason to overwrite it later; time-series databases such as Prometheus are therefore optimized for writing once and reading many times, usually in aggregated form, for example as a rate or a sum per node. The same holds for logs. Metrics are kept as history, not deleted after display or reduced to their latest value.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Each data point records a measured value at one moment, so it is never overwritten and is mostly read in aggregate.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Each data point is deleted as soon as a dashboard has displayed it, so the store never needs to read it twice.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Each metric keeps only its latest value, which is overwritten in place every time a new measurement arrives.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Each write is charged by the cloud provider, so the store limits how often an application may send values.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-11</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L11 Q4 Metrics from short-lived jobs</text>
+    </name>
+    <idnumber>L11-Q4</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A metrics server collects metrics by regularly scraping an endpoint on each running application. A nightly batch job runs for only a few minutes. How can its metrics still be collected?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>A server that scrapes endpoints cannot know when a short-lived batch or cron job is running, so the flow is reversed: the job pushes its metrics to a push gateway, part of the Prometheus setup, and the server scrapes the gateway. The metrics of short-lived workloads then end up in the same store as all others. Keeping the job alive only for monitoring wastes resources, and log files are not read as metrics.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>By keeping the batch job running all day, so that its endpoint is always there to be scraped</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>By relying on the metrics server, which learns the job's schedule and scrapes it while it runs</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>By having the job push its metrics to a gateway, which the metrics server then scrapes</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>By writing the metrics into the job's log file, which the metrics server reads as time series</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-11</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L11 Q5 Two views of the same system</text>
+    </name>
+    <idnumber>L11-Q5</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A team builds two dashboards for its web shop: one following the RED method and one following the USE method. Which description of the two views is correct?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>RED (rate, errors, duration) describes a request-driven service as its users experience it: how busy it is, how many requests fail, and how long they wait. USE (utilization, saturation, errors) is applied to each resource, such as CPU, a worker pool, or a database connection pool: how busy it is, how close it is to its capacity, and which errors it shows. RED tells you that users suffer, USE helps find which resource is the cause, and between them they cover the four golden signals: latency, traffic, errors, and saturation. What counts as an error depends on the view, and business metrics are a separate concern.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>RED covers servers and disks, while USE covers how users experience each request to the service.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>RED shows how users experience a service; USE shows which resource, such as a full pool, is the bottleneck.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>RED and USE show the same metrics, but USE is used only for batch jobs rather than web services.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>RED shows business metrics such as revenue, while USE shows every technical metric of the system.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-11</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L11 Q6 Who defines business dashboards</text>
+    </name>
+    <idnumber>L11-Q6</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A web shop needs dashboards that show orders per minute, revenue, and the latency of each payment provider. Which approach fits best?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Technical dashboards are easy for anyone to build, but only people who understand the business logic, usually the developers, can define dashboards that make sense from a business perspective, such as transactions, users, or revenue. Such dashboards are increasingly distributed together with the application as code, as JSON or generated from a general-purpose language such as Python, whose functions can be reused across repositories. Hand-made dashboards drift and are lost between releases, CPU and memory do not show the business, and dashboards built during an incident come too late.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>People who know the business logic define them as code, delivered and versioned together with the application.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>The operations team designs them by hand in the dashboard tool after each release, as for any other server.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>The platform team derives them from CPU and memory metrics, which reflect the business load closely enough.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Nobody defines them in advance; the team builds panels during incidents, when it knows what it needs.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-11</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L11 Q7 Spending the error budget</text>
+    </name>
+    <idnumber>L11-Q7</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A service's indicator is the share of requests answered without a server error, and its objective is 99.5% of good requests over 30 days. What is its error budget, and what should happen when it is used up?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>The indicator is good events divided by all events, here requests without a server error (5xx), and the objective is a target for that indicator over a long period. The error budget is the remaining 0.5% of the requests over the 30 days, roughly 3.6 hours of full outage. Errors will happen; while the budget lasts, the team can keep delivering features, but once it is spent, feature work stops and the team focuses on reliability. Penalties belong to an agreement, not an objective, and raising the target to silence alerts defeats its purpose.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>99.5% of the requests may fail; when that share is reached, the contract's penalties apply automatically</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>0.5% of each day's requests may fail; the budget resets every midnight, so a bad day has no further effect</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>0.5% of the requests may fail; once they have, the team raises the objective so that alerts stop firing</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>0.5% of the requests over 30 days may fail; once spent, feature work stops and the team focuses on reliability</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-11</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L11 Q8 Objectives and agreements</text>
+    </name>
+    <idnumber>L11-Q8</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A small company promises a customer, in a contract, 99% availability per month with a refund if it is missed. Its engineers also want an internal target. Which arrangement fits best?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>A service level agreement is a contract with consequences; a service level objective is an internal target, which is easier to work with because missing it is not a breach. Setting the objective stricter than the agreement, for example 99.5% against 99%, gives the team a warning and time to react before the contract is broken. Each additional nine requires more automation, redundancy, and self-healing; five nines allows only a few minutes of downtime a year and is rarely worth its cost, whereas two or three nines are reasonable for most systems.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>An internal objective looser than the contract, so that the team is not alerted for small outages</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Five nines for both the objective and the contract, so that the customer never sees any downtime</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>An internal objective stricter than the contract, so that the team reacts before the contract is broken</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>No internal objective at all, because the contract already defines everything the team must measure</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-11</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L11 Q9 Dashboards that miss the outage</text>
+    </name>
+    <idnumber>L11-Q9</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>An organization runs a system of ten servers. It alerts on the disk, CPU, and memory of every server, so the team receives many alarms, such as a disk filling up every Sunday night while a normal batch job runs. Last month customers reported an outage before any dashboard turned red: after a firewall change the application could not reach its database, while CPU and memory looked fine. Which redesign fits best?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Dashboards must show what the system needs to be alive from the end user's point of view, including its critical dependencies such as the database connection; showing healthy CPU and memory while users cannot buy anything only shows data, not reality. If customers call before the dashboard turns red, the dashboard has failed. Alerts on every server's resources cause alert overload and false alarms, such as a disk that fills during a normal batch job, and hide the one signal that the system is degrading. Thinking in systems means alerting on symptoms users feel at the system level and using per-server metrics to find the cause. More or muted per-server alerts and operations-only dashboards keep the same blind spot.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>4</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Add more per-server alerts with lower thresholds, so that the next problem triggers an alarm earlier.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Mute all alerts outside office hours, so that the team only reviews alarms when it can act on them.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Let the operations team own all dashboards, since it can see every server's resources most directly.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Show and alert on system health along the critical path users depend on, and keep server metrics for diagnosis.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-11</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+      <tag>
+        <text>practical-scenario</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L11 Q10 Alerting on the error budget</text>
+    </name>
+    <idnumber>L11-Q10</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A service has an objective of 99.5% good requests over 30 days. Its only alert fires when the error rate over the last five minutes exceeds 0.5%. It pages the team for brief glitches that hardly touch the budget, and it fires and clears so often that the team has started to ignore it. Which alerting design fits best?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>The burn rate measures how fast the error budget is spent: a burn rate of 1 uses up exactly the whole budget at the end of the window, while 14.4 spends 2% of a 30-day budget in one hour. Multi-window alerts page only when both a long window, such as an hour, and a short window, such as five minutes, show a fast burn, and open a ticket when a slower burn persists over longer windows. The long window confirms that budget is really being lost, and the short window lets the alert stop soon after the problem is fixed. A higher fixed threshold misses slow but costly leaks, resource alerts describe causes rather than symptoms users feel, and a monthly review reacts far too late.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>4</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Raise the threshold to 5% over five minutes, so that only large spikes in the error rate page the team.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Replace the alert with CPU and memory alerts on each server, since they show load before errors appear.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Alert on how fast the budget is spent, over a long and a short window together: fast burns page, slow ones open a ticket.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Check the objective once at the end of each 30-day period and discuss any missed target in a team review.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-11</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+      <tag>
+        <text>practical-scenario</text>
+      </tag>
+    </tags>
+  </question>
+</quiz>

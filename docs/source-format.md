@@ -27,11 +27,11 @@ All questions, including scenarios, must use four choices labeled `- A.`, `- B.`
 
 Use normal Markdown paragraphs. Keep questions focused on principles and design decisions: do not require code excerpts, commands, product-specific syntax, or familiarity with a demo. Scenarios describe a situation and ask students to select the best design or explanation. Distractors should represent plausible misconceptions; avoid multiple defensible answers. The converter supports fenced code blocks, but they are not needed for this assessment.
 
-The assessment has a fixed structure: one set per lecture listed in `TITLES` in `scripts/build.py` (currently lectures 1-9), questions 1-10, four choices per question. Q1-Q4 carry 1 mark each, Q5-Q8 carry 2, and Q9-Q10 carry 4, preserving 20 marks per lecture. Question and answer headings must use the em dash shown in the examples. Preserve IDs when changing wording; update the corresponding feedback and source-map entry.
+The assessment has a fixed structure: one set per lecture listed in `TITLES` in `scripts/build.py` (currently lectures 1-10), questions 1-10, four choices per question. Q1-Q4 carry 1 mark each, Q5-Q8 carry 2, and Q9-Q10 carry 4, preserving 20 marks per lecture. Question and answer headings must use the em dash shown in the examples. Preserve IDs when changing wording; update the corresponding feedback and source-map entry.
 
 Run `uv run scripts/build.py` after editing. It generates:
 
-- `moodle/lecture-01.xml` through `lecture-09.xml`: prompts, choices, marks, correct answers, and answer explanations.
+- `moodle/lecture-01.xml` through `lecture-10.xml`: prompts, choices, marks, correct answers, and answer explanations.
 - `self-check/index.html`: the student self-check page, with answers and explanations hidden until checked.
 - `data/questions.json`: all questions, choices, correct answers, marks, and marking guidance in structured form.
 - `docs/validation.json`: structural validation results.

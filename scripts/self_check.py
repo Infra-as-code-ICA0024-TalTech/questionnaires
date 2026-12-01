@@ -30,12 +30,12 @@ CSS = """
 --xa-shadow-md:0 6px 18px rgba(61,73,110,.12),0 2px 5px rgba(33,33,33,.05);
 --xa-ring:0 0 0 3px rgba(210,112,121,.28);color-scheme:light}
 *,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:150px}
+html{scroll-padding-top:90px}
 body{font-family:var(--xa-font-sans);color:var(--xa-color-ink);background:var(--xa-color-canvas);line-height:1.55;
  -webkit-font-smoothing:antialiased;font-size:16px}
 h1,h2,h3{line-height:1.2;color:var(--xa-color-navy);font-weight:700}
 code{font-family:var(--xa-font-mono);font-size:.82em;background:var(--xa-color-line);padding:2px 6px;border-radius:5px;color:var(--xa-color-navy)}
-.wrap{max-width:920px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
 .xa-header{position:sticky;top:0;z-index:100;background:#ffffffe0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
  border-bottom:1px solid var(--xa-color-line)}
 .xa-header-row{display:flex;align-items:center;gap:20px;height:64px}
@@ -50,15 +50,29 @@ code{font-family:var(--xa-font-mono);font-size:.82em;background:var(--xa-color-l
 .c-hero h1{font-size:2.6rem;margin:8px 0 10px;letter-spacing:-.02em}
 .c-hero h1 .hl{background:linear-gradient(transparent 60%%,var(--xa-color-rose-soft) 60%%);padding:0 3px}
 .c-hero p.lead{font-size:1.1rem;color:var(--xa-color-muted);max-width:720px}
-.tabs-bar{position:sticky;top:64px;z-index:90;background:var(--xa-color-canvas)}
-.xa-tabs-list{display:flex;gap:4px;border-bottom:1px solid var(--xa-color-line);overflow-x:auto;scrollbar-width:thin}
-.xa-tabs-tab{appearance:none;background:none;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:.92rem;
- color:var(--xa-color-slate);padding:11px 14px;margin-bottom:-1px;border-bottom:2px solid transparent;transition:color .12s;white-space:nowrap}
-.xa-tabs-tab:hover{color:var(--xa-color-navy)}
-.xa-tabs-tab:focus-visible{outline:none;box-shadow:var(--xa-ring);border-radius:6px}
-.xa-tabs-tab[aria-selected=true]{color:var(--xa-color-rose);border-bottom-color:var(--xa-color-rose)}
-.xa-tabs-panel{padding:26px 0 8px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;align-items:start;padding-top:6px}
+.side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:thin;z-index:90}
+.side-label{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--xa-color-muted);margin:0 0 8px 14px}
+.xa-tabs-list{display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--xa-color-line)}
+.xa-tabs-tab{appearance:none;background:none;border:none;border-left:2px solid transparent;margin-left:-1px;cursor:pointer;font-family:inherit;
+ text-align:left;color:var(--xa-color-slate);padding:8px 14px;border-radius:0 var(--xa-radius-sm) var(--xa-radius-sm) 0;transition:color .12s,background .12s}
+.xa-tabs-tab .t-num{display:block;font-weight:700;font-size:.92rem}
+.xa-tabs-tab .t-title{display:block;font-size:.8rem;line-height:1.3;color:var(--xa-color-muted);margin-top:1px}
+.xa-tabs-tab:hover{color:var(--xa-color-navy);background:var(--xa-color-slate-soft)}
+.xa-tabs-tab:focus-visible{outline:none;box-shadow:var(--xa-ring)}
+.xa-tabs-tab[aria-selected=true]{color:var(--xa-color-rose);border-left-color:var(--xa-color-rose);background:var(--xa-color-rose-soft)}
+.xa-tabs-tab[aria-selected=true] .t-title{color:var(--xa-color-navy)}
+.xa-tabs-panel{padding:0 0 8px;min-width:0}
 .xa-tabs-panel[hidden]{display:none}
+@media (max-width:860px){html{scroll-padding-top:130px}
+ .layout{display:block;padding-top:0}
+ .side{top:64px;max-height:none;overflow:visible;background:var(--xa-color-canvas);margin:0 -28px 22px;padding:0 28px}
+ .side-label{display:none}
+ .xa-tabs-list{flex-direction:row;gap:4px;border-left:none;border-bottom:1px solid var(--xa-color-line);overflow-x:auto}
+ .xa-tabs-tab{border-left:none;margin:0 0 -1px;border-bottom:2px solid transparent;border-radius:0;padding:11px 12px;white-space:nowrap}
+ .xa-tabs-tab:hover,.xa-tabs-tab[aria-selected=true]{background:none}
+ .xa-tabs-tab[aria-selected=true]{border-bottom-color:var(--xa-color-rose)}
+ .xa-tabs-tab .t-title{display:none}}
 .panel-head{margin-bottom:18px}
 .panel-head h2{font-size:1.6rem;letter-spacing:-.01em;margin:6px 0 10px}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
@@ -117,7 +131,7 @@ code{font-family:var(--xa-font-mono);font-size:.82em;background:var(--xa-color-l
 .score .pending{color:#9a6a00;font-weight:700}
 footer a{color:inherit;text-decoration:underline}
 footer{padding:28px 0 60px;color:var(--xa-color-muted);font-size:.85rem;text-align:center}
-@media (max-width:640px){.wrap{padding:0 16px}.c-hero{padding:30px 0 16px}.c-hero h1{font-size:2rem}.xa-header-title{display:none}
+@media (max-width:640px){.wrap{padding:0 16px}.side{margin:0 -16px 18px;padding:0 16px}.c-hero{padding:30px 0 16px}.c-hero h1{font-size:2rem}.xa-header-title{display:none}
  .q{padding:16px}.opt{padding:10px 12px;gap:8px}.score{margin-left:0;width:100%%}}
 """ % {'fonts': FONT_DIR}
 
@@ -126,24 +140,35 @@ SCRIPT = """
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.xa-tabs-tab'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.xa-tabs-panel'));
   var KEY = 'ica0024-self-check-tab';
-  function show(id, focus) {
+  var layout = document.querySelector('.layout'), side = document.querySelector('.side');
+  function show(id, focus, jump) {
     tabs.forEach(function (t) {
       var on = t.getAttribute('aria-controls') === id;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
-      if (on && focus) t.focus();
-      if (on) { var list = t.parentNode; list.scrollLeft = t.offsetLeft - (list.clientWidth - t.clientWidth) / 2; }
+      if (on && focus) t.focus({ preventScroll: true });
+      if (on) {
+        // keep the selected lecture visible: in the sidebar (vertical) or in the tab strip on narrow screens
+        var list = t.parentNode;
+        list.scrollLeft = t.offsetLeft - list.offsetLeft - (list.clientWidth - t.clientWidth) / 2;
+        side.scrollTop = t.offsetTop - (side.clientHeight - t.offsetHeight) / 2;
+      }
     });
     panels.forEach(function (p) { p.hidden = p.id !== id; });
+    // a new lecture starts at its first question, not at the scroll position of the previous one
+    if (jump) {
+      var top = layout.getBoundingClientRect().top + window.pageYOffset - 84;
+      if (window.pageYOffset > top) window.scrollTo(0, top);
+    }
     try { localStorage.setItem(KEY, id); } catch (e) {}
   }
   tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); });
+    t.addEventListener('click', function () { show(t.getAttribute('aria-controls'), false, true); });
     t.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return;
       e.preventDefault();
-      show(tabs[(i + d + tabs.length) % tabs.length].getAttribute('aria-controls'), true);
+      show(tabs[(i + d + tabs.length) % tabs.length].getAttribute('aria-controls'), true, true);
     });
   });
   var first = panels[0].id;
@@ -252,7 +277,8 @@ def render(questions, titles, logo_svg):
         group = [q for q in questions if q['lecture'] == lecture]
         total = sum(q['points'] for q in group)
         tabs.append(f'<button class="xa-tabs-tab" role="tab" id="tab-{lecture}" aria-controls="lecture-{lecture}" '
-                    f'aria-selected="false" tabindex="-1">Lecture {lecture}</button>')
+                    f'aria-selected="false" tabindex="-1"><span class="t-num">Lecture {lecture}</span>'
+                    f'<span class="t-title">{html.escape(titles[lecture])}</span></button>')
         panels.append(
             f'<section class="xa-tabs-panel" role="tabpanel" id="lecture-{lecture}" aria-labelledby="tab-{lecture}" '
             f'data-lecture="{lecture}" hidden>'
@@ -289,8 +315,11 @@ def render(questions, titles, logo_svg):
 <h1>Lecture <span class="hl">self-check</span></h1>
 <p class="lead">Several questions per lecture to test your understanding. Pick one answer for each question, then check your answers to see your score and an explanation for every question. This is practice, not an exam: nothing is recorded or sent anywhere.</p>
 </section>
-<div class="tabs-bar"><nav class="xa-tabs-list" role="tablist" aria-label="Lectures">{''.join(tabs)}</nav></div>
-{''.join(panels)}
+<div class="layout">
+<aside class="side"><p class="side-label">Lectures</p>
+<nav class="xa-tabs-list" role="tablist" aria-label="Lectures" aria-orientation="vertical">{''.join(tabs)}</nav></aside>
+<div class="panels">{''.join(panels)}</div>
+</div>
 </main>
 <footer class="wrap">Generated from the ICA0024 questionnaire sources. Answer order is shuffled on each visit and after Start again.<br>© 2011-{datetime.date.today().year} Andrey Adamovich · <a href="https://extremeautomation.io" rel="noopener">extremeautomation.io</a></footer>
 <script>{SCRIPT}</script>

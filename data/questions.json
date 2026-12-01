@@ -2579,5 +2579,295 @@
     ],
     "correct_option": "B",
     "grader_markdown": "The owning team stays responsible for the complex internals of its layer, but changes that other teams need often should be easy to make: simple interface files such as YAML or JSON in the repository, sometimes a separate repository or a self-service portal, changed through pull requests that the owners' pipeline checks. In one real case, batch jobs moved into a repository that the data warehouse team could change under policy and security checks, which ended the waiting. A shared repository without owners, private copies, and tickets for every change each lose either control or flow."
+  },
+  {
+    "id": "L10 Q1",
+    "lecture": 10,
+    "number": 1,
+    "title": "Community modules for a cluster",
+    "points": 1,
+    "kind": "multichoice",
+    "prompt_markdown": "A team needs a managed Kubernetes cluster and the network around it. Instead of defining about a hundred resources itself, it calls two widely used community modules, one for the network and one for the cluster, with a few dozen lines of inputs. What do these module calls mainly give the team?",
+    "options": [
+      {
+        "label": "A",
+        "text": "A cluster whose control plane the team now runs and patches on its own machines"
+      },
+      {
+        "label": "B",
+        "text": "A cluster that needs no recorded state, because module calls are not tracked"
+      },
+      {
+        "label": "C",
+        "text": "A short interface over many resources, with inputs and add-ons as extension points"
+      },
+      {
+        "label": "D",
+        "text": "A cluster that is secure by default, because the cloud provider reviews community modules"
+      }
+    ],
+    "correct_option": "C",
+    "grader_markdown": "The network module hides subnets, routes, and security groups, and the cluster module creates close to a hundred resources of different kinds, yet each call is only a few dozen lines. Inputs such as the network, the subnets, public access to the cluster API, and administrator permissions, plus add-ons such as DNS and network proxy components, are the extension points. The cloud provider still operates the control plane of the managed service; the module only configures it. Resources created by modules are recorded in state like any others, and a community module still needs a quality assessment before it is adopted."
+  },
+  {
+    "id": "L10 Q2",
+    "lecture": 10,
+    "number": 2,
+    "title": "Pillars in a container cluster",
+    "points": 1,
+    "kind": "multichoice",
+    "prompt_markdown": "A package that deploys a web application to a container cluster defines a group of containers, a persistent volume claim for its data, and a service that routes traffic to the containers. How do these objects relate to the infrastructure pillars?",
+    "options": [
+      {
+        "label": "A",
+        "text": "They are compute, storage, and networking, described as cluster objects rather than servers"
+      },
+      {
+        "label": "B",
+        "text": "They are all compute, because a container cluster hides storage and networking completely"
+      },
+      {
+        "label": "C",
+        "text": "They replace the pillars with application settings, so infrastructure as code no longer applies"
+      },
+      {
+        "label": "D",
+        "text": "Only the containers are infrastructure; the volume claim and the service are application code"
+      }
+    ],
+    "correct_option": "A",
+    "grader_markdown": "The containers run the workload, the persistent volume claim requests a disk, and the service routes network traffic: the same compute, storage, and networking pillars, expressed as cluster objects. It is still infrastructure as code, packaged here as a Helm chart; only the target is different, a container orchestration platform rather than a cloud API or a server. The cluster hides the machines, but storage and networking still have to be declared."
+  },
+  {
+    "id": "L10 Q3",
+    "lecture": 10,
+    "number": 3,
+    "title": "Configuring a GitOps agent",
+    "points": 1,
+    "kind": "multichoice",
+    "prompt_markdown": "A GitOps agent runs inside a container cluster. Its web interface has a button for adding applications, each of which maps a path in a Git repository, or a packaged chart, to a target cluster. Where should the team define these mappings?",
+    "options": [
+      {
+        "label": "A",
+        "text": "In the web interface, because the agent stores its own settings safely inside the cluster"
+      },
+      {
+        "label": "B",
+        "text": "On an engineer's laptop, as a command that is run once after the agent has been installed"
+      },
+      {
+        "label": "C",
+        "text": "In each application's source code, so that every application registers itself at start-up"
+      },
+      {
+        "label": "D",
+        "text": "As resources in code kept in Git, so that the agent's own configuration is versioned and reviewed"
+      }
+    ],
+    "correct_option": "D",
+    "grader_markdown": "In Argo CD, each mapping is an Application resource that names where the code comes from, a repository path or a Helm chart, and the cluster it is deployed to; an agent can even deploy to a cluster other than its own. Defining these resources in code puts the agent's configuration under the same review and history as everything else. The web interface is useful for seeing what was synced and how the deployed objects relate, not as the place to configure. Settings entered through the interface, applied once from a laptop, or registered by the applications themselves leave no reviewed record in Git."
+  },
+  {
+    "id": "L10 Q4",
+    "lecture": 10,
+    "number": 4,
+    "title": "A control plane between code and machines",
+    "points": 1,
+    "kind": "multichoice",
+    "prompt_markdown": "How does managing workloads on a Kubernetes cluster differ from configuring a server directly with a configuration tool?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Every node is configured individually, so a cluster needs more configuration code per machine"
+      },
+      {
+        "label": "B",
+        "text": "Clients send objects to a control plane API, which stores them as desired state and drives the nodes"
+      },
+      {
+        "label": "C",
+        "text": "Clients connect to each node over SSH and start the containers there, as a configuration tool does"
+      },
+      {
+        "label": "D",
+        "text": "The cluster keeps no desired state; it only reports what the nodes are running at the moment"
+      }
+    ],
+    "correct_option": "B",
+    "grader_markdown": "A configuration tool works with just the code and the server. Kubernetes adds a control plane: an HTTP API server validates each object, such as a pod description, and stores valid ones in a database, usually etcd, as the desired state; the scheduler, the controllers, and the agent on each node then make the cluster match. The worker nodes are created from the same image and join the cluster, so they need little individual configuration. Clients never configure the nodes directly."
+  },
+  {
+    "id": "L10 Q5",
+    "lecture": 10,
+    "number": 5,
+    "title": "Desired and actual state in a cluster",
+    "points": 2,
+    "kind": "multichoice",
+    "prompt_markdown": "After a change, one group of containers on a Kubernetes cluster keeps failing to start. Where can an operator see both what was requested and what is actually happening?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Only in the Git repository, because the GitOps agent commits the actual state back after each sync"
+      },
+      {
+        "label": "B",
+        "text": "On each node, by logging in, because the control plane stores only the requested configuration"
+      },
+      {
+        "label": "C",
+        "text": "Through the cluster API, because the control plane stores the desired state and the reported runtime state"
+      },
+      {
+        "label": "D",
+        "text": "In the scheduler's memory, which keeps the latest status until the group is placed on another node"
+      }
+    ],
+    "correct_option": "C",
+    "grader_markdown": "The API server stores the submitted objects as the desired state. The kubelet, the agent on each node, starts the containers through the container engine and reports their runtime state, such as running, stopped, or failing to start, which is stored next to the desired state. Both can be read through the same API at any time, which a configuration tool working directly on servers does not offer. The scheduler only chooses the node for a new pod, and Git holds the desired configuration, not the runtime status."
+  },
+  {
+    "id": "L10 Q6",
+    "lecture": 10,
+    "number": 6,
+    "title": "One manifest, several objects",
+    "points": 2,
+    "kind": "multichoice",
+    "prompt_markdown": "A manifest in Git describes one deployment with two replicas. After a GitOps agent sends it to the cluster API, the cluster contains a deployment, a replica set, and two pods. Why does one manifest lead to four objects?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Each object type has a controller that fulfils its contract by creating the next objects in the chain."
+      },
+      {
+        "label": "B",
+        "text": "The GitOps agent splits the manifest into four parts before it sends them to the cluster API."
+      },
+      {
+        "label": "C",
+        "text": "The scheduler copies the object once for every node that has enough free capacity to run it."
+      },
+      {
+        "label": "D",
+        "text": "The API server duplicates every object it validates and keeps spare copies in case of failure."
+      }
+    ],
+    "correct_option": "A",
+    "grader_markdown": "Built-in controllers, run by the controller manager, implement each object's contract and life cycle: the deployment controller creates a replica set, the replica set controller creates the pods, and the kubelet on the chosen nodes starts their containers. One parent object therefore produces a graph of child objects, which the resource tree of a GitOps agent such as Argo CD can show. The same pattern lets an organization add its own object types with its own controllers, so an object does not have to start a container at all."
+  },
+  {
+    "id": "L10 Q7",
+    "lecture": 10,
+    "number": 7,
+    "title": "Operators as packaged knowledge",
+    "points": 2,
+    "kind": "multichoice",
+    "prompt_markdown": "A platform team installs an operator into its clusters. The operator adds object types for a database cluster, its backups, and a connection pooler, and application teams then declare a database cluster in a short manifest. Which statement about the operator is most accurate?",
+    "options": [
+      {
+        "label": "A",
+        "text": "It needs no evaluation, because the cluster API validates every object that the operator creates."
+      },
+      {
+        "label": "B",
+        "text": "It removes the need for anyone on the team to understand how the database works or fails."
+      },
+      {
+        "label": "C",
+        "text": "It works only for software that already runs outside the cluster and is reached through an API."
+      },
+      {
+        "label": "D",
+        "text": "It packages expertise like a module or a role, behind custom objects, and its quality must be judged."
+      }
+    ],
+    "correct_option": "D",
+    "grader_markdown": "An operator adds custom object types together with the controller logic behind them, so a difficult task, such as running a database cluster with scheduled backups, issuing certificates, or managing message-queue topics, becomes a declarative object sent to the cluster API. It is the same idea as a Terraform module or an Ansible role, packaged as a plug-in to the control plane. Operators are written by people, so, as with modules, the team must check how well an operator is maintained and must still understand what it manages. API validation checks an object's structure, not the operator's quality, and some operators exist only inside clusters."
+  },
+  {
+    "id": "L10 Q8",
+    "lecture": 10,
+    "number": 8,
+    "title": "Queued deployment runs",
+    "points": 2,
+    "kind": "multichoice",
+    "prompt_markdown": "A repository's deploy pipeline runs on every commit to the main branch: it applies the provisioning code to create or resize a server and then runs a configuration playbook on that server over SSH. Two commits are merged a minute apart. How should the pipeline handle the second deployment?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Start it at once, in parallel with the first, so that each commit reaches the server as soon as possible"
+      },
+      {
+        "label": "B",
+        "text": "Queue it until the first deployment finishes, because two runs that change the same target would conflict"
+      },
+      {
+        "label": "C",
+        "text": "Cancel it, because the first deployment picks up the second commit when it applies the code anyway"
+      },
+      {
+        "label": "D",
+        "text": "Run only its provisioning step, because the configuration playbook already ran in the first deployment"
+      }
+    ],
+    "correct_option": "B",
+    "grader_markdown": "Both runs change the same server and the same recorded state, so running them at the same time can make them conflict; queuing the deployment runs applies the commits one after another. Each run checks out the commit that started it, so cancelling the second run, or skipping part of it, leaves the infrastructure out of step with the code. In this push model the pipeline connects to the cloud API and to the server with its own credentials, checks such as formatting, validation, and policies run before the deployment, and changing the infrastructure becomes a matter of committing code."
+  },
+  {
+    "id": "L10 Q9",
+    "lecture": 10,
+    "number": 9,
+    "title": "One control plane for cloud resources",
+    "points": 4,
+    "kind": "multichoice",
+    "prompt_markdown": "Several teams share a Kubernetes platform and deliver their applications to it from Git. They also need cloud storage buckets. Today each team creates its buckets with its own provisioning pipeline, and the security rules (an approved region, a naming convention, and buckets only in the team's own area) are copied into every pipeline and drift apart. Which approach best moves these rules to one place?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Keep a pipeline per team and copy the rules once more into each one, because a cluster can manage only containers."
+      },
+      {
+        "label": "B",
+        "text": "Let the cluster's GitOps agent create buckets with administrator credentials, since its sync logs show who added each one."
+      },
+      {
+        "label": "C",
+        "text": "Add a bucket object type whose controller calls the cloud API, and enforce the rules per namespace in the control plane."
+      },
+      {
+        "label": "D",
+        "text": "Have the platform team create all buckets by hand in the cloud console and give each team read access to its buckets."
+      }
+    ],
+    "correct_option": "C",
+    "grader_markdown": "The Kubernetes control plane is extensible: tools such as Crossplane install provider controllers, so a bucket declared as a manifest makes a controller call the cloud API to create it, and deleting the object deletes the bucket. Because every request goes through one API, role-based access control per namespace and admission hooks can let a team create only buckets in its own namespace, with the approved naming and region, and block everything else centrally rather than in each pipeline. This is Kubernetes used as a universal control plane, a platform for platforms rather than only a container orchestrator. Copying rules into every pipeline keeps the drift, broad agent credentials remove the controls, and creating buckets by hand gives up both code and self-service."
+  },
+  {
+    "id": "L10 Q10",
+    "lecture": 10,
+    "number": 10,
+    "title": "Pull request automation for shared stacks",
+    "points": 4,
+    "kind": "multichoice",
+    "prompt_markdown": "A team manages shared cloud resources with provisioning code in Git. The security team forbids storing cloud credentials in the hosted CI/CD service. Auditors want to see, for every change, the plan that was reviewed, who asked for it to be applied, and the output of the apply. Several engineers change the same stacks in parallel. Which setup best meets these needs?",
+    "options": [
+      {
+        "label": "A",
+        "text": "A server in the company's own account plans each pull request, locks the stack, applies on a comment, and posts the output there."
+      },
+      {
+        "label": "B",
+        "text": "A hosted pipeline applies each commit to the main branch, using cloud credentials stored as secrets in the CI/CD service."
+      },
+      {
+        "label": "C",
+        "text": "Engineers plan and apply from their laptops with personal credentials and paste the output into the pull request afterwards."
+      },
+      {
+        "label": "D",
+        "text": "A server applies each direct commit to the main branch at once, so that no pull request review slows the engineers down."
+      }
+    ],
+    "correct_option": "A",
+    "grader_markdown": "This is pull request automation, as provided by Atlantis. The automation server, not the hosted CI/CD service, holds the cloud credentials; it observes the repository, plans each pull request, and applies it when someone asks in a pull request comment, which turns the push model into a pull model. The pull request then records who did what and why, together with every plan and apply log, and the lock on the project stops a second pull request from planning the same stack until the first is finished. The hosted CI/CD service can still run formatting, validation, and linting checks. Storing credentials in the CI/CD service breaks the security rule, laptop runs leave an incomplete record, and the server reacts only to pull requests, not to direct commits."
   }
 ]

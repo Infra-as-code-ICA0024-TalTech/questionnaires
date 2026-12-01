@@ -1,0 +1,634 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/ICA0024/Lecture 10</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L10 Q1 Community modules for a cluster</text>
+    </name>
+    <idnumber>L10-Q1</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A team needs a managed Kubernetes cluster and the network around it. Instead of defining about a hundred resources itself, it calls two widely used community modules, one for the network and one for the cluster, with a few dozen lines of inputs. What do these module calls mainly give the team?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>The network module hides subnets, routes, and security groups, and the cluster module creates close to a hundred resources of different kinds, yet each call is only a few dozen lines. Inputs such as the network, the subnets, public access to the cluster API, and administrator permissions, plus add-ons such as DNS and network proxy components, are the extension points. The cloud provider still operates the control plane of the managed service; the module only configures it. Resources created by modules are recorded in state like any others, and a community module still needs a quality assessment before it is adopted.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>A cluster whose control plane the team now runs and patches on its own machines</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>A cluster that needs no recorded state, because module calls are not tracked</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>A short interface over many resources, with inputs and add-ons as extension points</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>A cluster that is secure by default, because the cloud provider reviews community modules</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-10</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L10 Q2 Pillars in a container cluster</text>
+    </name>
+    <idnumber>L10-Q2</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A package that deploys a web application to a container cluster defines a group of containers, a persistent volume claim for its data, and a service that routes traffic to the containers. How do these objects relate to the infrastructure pillars?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>The containers run the workload, the persistent volume claim requests a disk, and the service routes network traffic: the same compute, storage, and networking pillars, expressed as cluster objects. It is still infrastructure as code, packaged here as a Helm chart; only the target is different, a container orchestration platform rather than a cloud API or a server. The cluster hides the machines, but storage and networking still have to be declared.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>They are compute, storage, and networking, described as cluster objects rather than servers</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>They are all compute, because a container cluster hides storage and networking completely</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>They replace the pillars with application settings, so infrastructure as code no longer applies</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Only the containers are infrastructure; the volume claim and the service are application code</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-10</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L10 Q3 Configuring a GitOps agent</text>
+    </name>
+    <idnumber>L10-Q3</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A GitOps agent runs inside a container cluster. Its web interface has a button for adding applications, each of which maps a path in a Git repository, or a packaged chart, to a target cluster. Where should the team define these mappings?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>In Argo CD, each mapping is an Application resource that names where the code comes from, a repository path or a Helm chart, and the cluster it is deployed to; an agent can even deploy to a cluster other than its own. Defining these resources in code puts the agent's configuration under the same review and history as everything else. The web interface is useful for seeing what was synced and how the deployed objects relate, not as the place to configure. Settings entered through the interface, applied once from a laptop, or registered by the applications themselves leave no reviewed record in Git.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>In the web interface, because the agent stores its own settings safely inside the cluster</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>On an engineer's laptop, as a command that is run once after the agent has been installed</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>In each application's source code, so that every application registers itself at start-up</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>As resources in code kept in Git, so that the agent's own configuration is versioned and reviewed</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-10</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L10 Q4 A control plane between code and machines</text>
+    </name>
+    <idnumber>L10-Q4</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>How does managing workloads on a Kubernetes cluster differ from configuring a server directly with a configuration tool?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>A configuration tool works with just the code and the server. Kubernetes adds a control plane: an HTTP API server validates each object, such as a pod description, and stores valid ones in a database, usually etcd, as the desired state; the scheduler, the controllers, and the agent on each node then make the cluster match. The worker nodes are created from the same image and join the cluster, so they need little individual configuration. Clients never configure the nodes directly.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Every node is configured individually, so a cluster needs more configuration code per machine</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Clients send objects to a control plane API, which stores them as desired state and drives the nodes</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Clients connect to each node over SSH and start the containers there, as a configuration tool does</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>The cluster keeps no desired state; it only reports what the nodes are running at the moment</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-10</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L10 Q5 Desired and actual state in a cluster</text>
+    </name>
+    <idnumber>L10-Q5</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>After a change, one group of containers on a Kubernetes cluster keeps failing to start. Where can an operator see both what was requested and what is actually happening?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>The API server stores the submitted objects as the desired state. The kubelet, the agent on each node, starts the containers through the container engine and reports their runtime state, such as running, stopped, or failing to start, which is stored next to the desired state. Both can be read through the same API at any time, which a configuration tool working directly on servers does not offer. The scheduler only chooses the node for a new pod, and Git holds the desired configuration, not the runtime status.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Only in the Git repository, because the GitOps agent commits the actual state back after each sync</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>On each node, by logging in, because the control plane stores only the requested configuration</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Through the cluster API, because the control plane stores the desired state and the reported runtime state</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>In the scheduler's memory, which keeps the latest status until the group is placed on another node</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-10</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L10 Q6 One manifest, several objects</text>
+    </name>
+    <idnumber>L10-Q6</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A manifest in Git describes one deployment with two replicas. After a GitOps agent sends it to the cluster API, the cluster contains a deployment, a replica set, and two pods. Why does one manifest lead to four objects?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Built-in controllers, run by the controller manager, implement each object's contract and life cycle: the deployment controller creates a replica set, the replica set controller creates the pods, and the kubelet on the chosen nodes starts their containers. One parent object therefore produces a graph of child objects, which the resource tree of a GitOps agent such as Argo CD can show. The same pattern lets an organization add its own object types with its own controllers, so an object does not have to start a container at all.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Each object type has a controller that fulfils its contract by creating the next objects in the chain.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>The GitOps agent splits the manifest into four parts before it sends them to the cluster API.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>The scheduler copies the object once for every node that has enough free capacity to run it.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>The API server duplicates every object it validates and keeps spare copies in case of failure.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-10</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L10 Q7 Operators as packaged knowledge</text>
+    </name>
+    <idnumber>L10-Q7</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A platform team installs an operator into its clusters. The operator adds object types for a database cluster, its backups, and a connection pooler, and application teams then declare a database cluster in a short manifest. Which statement about the operator is most accurate?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>An operator adds custom object types together with the controller logic behind them, so a difficult task, such as running a database cluster with scheduled backups, issuing certificates, or managing message-queue topics, becomes a declarative object sent to the cluster API. It is the same idea as a Terraform module or an Ansible role, packaged as a plug-in to the control plane. Operators are written by people, so, as with modules, the team must check how well an operator is maintained and must still understand what it manages. API validation checks an object's structure, not the operator's quality, and some operators exist only inside clusters.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>It needs no evaluation, because the cluster API validates every object that the operator creates.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>It removes the need for anyone on the team to understand how the database works or fails.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>It works only for software that already runs outside the cluster and is reached through an API.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>It packages expertise like a module or a role, behind custom objects, and its quality must be judged.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-10</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L10 Q8 Queued deployment runs</text>
+    </name>
+    <idnumber>L10-Q8</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A repository's deploy pipeline runs on every commit to the main branch: it applies the provisioning code to create or resize a server and then runs a configuration playbook on that server over SSH. Two commits are merged a minute apart. How should the pipeline handle the second deployment?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Both runs change the same server and the same recorded state, so running them at the same time can make them conflict; queuing the deployment runs applies the commits one after another. Each run checks out the commit that started it, so cancelling the second run, or skipping part of it, leaves the infrastructure out of step with the code. In this push model the pipeline connects to the cloud API and to the server with its own credentials, checks such as formatting, validation, and policies run before the deployment, and changing the infrastructure becomes a matter of committing code.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Start it at once, in parallel with the first, so that each commit reaches the server as soon as possible</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Queue it until the first deployment finishes, because two runs that change the same target would conflict</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Cancel it, because the first deployment picks up the second commit when it applies the code anyway</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Run only its provisioning step, because the configuration playbook already ran in the first deployment</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-10</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L10 Q9 One control plane for cloud resources</text>
+    </name>
+    <idnumber>L10-Q9</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>Several teams share a Kubernetes platform and deliver their applications to it from Git. They also need cloud storage buckets. Today each team creates its buckets with its own provisioning pipeline, and the security rules (an approved region, a naming convention, and buckets only in the team's own area) are copied into every pipeline and drift apart. Which approach best moves these rules to one place?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>The Kubernetes control plane is extensible: tools such as Crossplane install provider controllers, so a bucket declared as a manifest makes a controller call the cloud API to create it, and deleting the object deletes the bucket. Because every request goes through one API, role-based access control per namespace and admission hooks can let a team create only buckets in its own namespace, with the approved naming and region, and block everything else centrally rather than in each pipeline. This is Kubernetes used as a universal control plane, a platform for platforms rather than only a container orchestrator. Copying rules into every pipeline keeps the drift, broad agent credentials remove the controls, and creating buckets by hand gives up both code and self-service.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>4</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Keep a pipeline per team and copy the rules once more into each one, because a cluster can manage only containers.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Let the cluster's GitOps agent create buckets with administrator credentials, since its sync logs show who added each one.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Add a bucket object type whose controller calls the cloud API, and enforce the rules per namespace in the control plane.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Have the platform team create all buckets by hand in the cloud console and give each team read access to its buckets.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-10</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+      <tag>
+        <text>practical-scenario</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L10 Q10 Pull request automation for shared stacks</text>
+    </name>
+    <idnumber>L10-Q10</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A team manages shared cloud resources with provisioning code in Git. The security team forbids storing cloud credentials in the hosted CI/CD service. Auditors want to see, for every change, the plan that was reviewed, who asked for it to be applied, and the output of the apply. Several engineers change the same stacks in parallel. Which setup best meets these needs?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>This is pull request automation, as provided by Atlantis. The automation server, not the hosted CI/CD service, holds the cloud credentials; it observes the repository, plans each pull request, and applies it when someone asks in a pull request comment, which turns the push model into a pull model. The pull request then records who did what and why, together with every plan and apply log, and the lock on the project stops a second pull request from planning the same stack until the first is finished. The hosted CI/CD service can still run formatting, validation, and linting checks. Storing credentials in the CI/CD service breaks the security rule, laptop runs leave an incomplete record, and the server reacts only to pull requests, not to direct commits.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>4</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>A server in the company's own account plans each pull request, locks the stack, applies on a comment, and posts the output there.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>A hosted pipeline applies each commit to the main branch, using cloud credentials stored as secrets in the CI/CD service.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Engineers plan and apply from their laptops with personal credentials and paste the output into the pull request afterwards.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>A server applies each direct commit to the main branch at once, so that no pull request review slows the engineers down.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-10</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+      <tag>
+        <text>practical-scenario</text>
+      </tag>
+    </tags>
+  </question>
+</quiz>

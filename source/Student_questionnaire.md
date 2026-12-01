@@ -1,6 +1,6 @@
 # ICA0024 Infrastructure as Code
 
-## Understanding check for Lectures 1 to 9
+## Understanding check for Lectures 1 to 10
 
 **Name:** ____________________  **Date:** ____________________
 
@@ -826,3 +826,95 @@ An organization keeps its infrastructure in one repository per layer (network, m
 - B. Keep the internals with the owners, and expose simple data files that others change through checked pull requests.
 - C. Let each team copy the layers it needs into its own repository and apply its copy independently of the owners.
 - D. Freeze the internals and route outside requests through tickets, so that the owners make every change themselves.
+
+## Lecture 10 GitOps delivery and Kubernetes as a control plane
+
+### L10 Q1 Community modules for a cluster — 1 mark
+
+A team needs a managed Kubernetes cluster and the network around it. Instead of defining about a hundred resources itself, it calls two widely used community modules, one for the network and one for the cluster, with a few dozen lines of inputs. What do these module calls mainly give the team?
+
+- A. A cluster whose control plane the team now runs and patches on its own machines
+- B. A cluster that needs no recorded state, because module calls are not tracked
+- C. A short interface over many resources, with inputs and add-ons as extension points
+- D. A cluster that is secure by default, because the cloud provider reviews community modules
+
+### L10 Q2 Pillars in a container cluster — 1 mark
+
+A package that deploys a web application to a container cluster defines a group of containers, a persistent volume claim for its data, and a service that routes traffic to the containers. How do these objects relate to the infrastructure pillars?
+
+- A. They are compute, storage, and networking, described as cluster objects rather than servers
+- B. They are all compute, because a container cluster hides storage and networking completely
+- C. They replace the pillars with application settings, so infrastructure as code no longer applies
+- D. Only the containers are infrastructure; the volume claim and the service are application code
+
+### L10 Q3 Configuring a GitOps agent — 1 mark
+
+A GitOps agent runs inside a container cluster. Its web interface has a button for adding applications, each of which maps a path in a Git repository, or a packaged chart, to a target cluster. Where should the team define these mappings?
+
+- A. In the web interface, because the agent stores its own settings safely inside the cluster
+- B. On an engineer's laptop, as a command that is run once after the agent has been installed
+- C. In each application's source code, so that every application registers itself at start-up
+- D. As resources in code kept in Git, so that the agent's own configuration is versioned and reviewed
+
+### L10 Q4 A control plane between code and machines — 1 mark
+
+How does managing workloads on a Kubernetes cluster differ from configuring a server directly with a configuration tool?
+
+- A. Every node is configured individually, so a cluster needs more configuration code per machine
+- B. Clients send objects to a control plane API, which stores them as desired state and drives the nodes
+- C. Clients connect to each node over SSH and start the containers there, as a configuration tool does
+- D. The cluster keeps no desired state; it only reports what the nodes are running at the moment
+
+### L10 Q5 Desired and actual state in a cluster — 2 marks
+
+After a change, one group of containers on a Kubernetes cluster keeps failing to start. Where can an operator see both what was requested and what is actually happening?
+
+- A. Only in the Git repository, because the GitOps agent commits the actual state back after each sync
+- B. On each node, by logging in, because the control plane stores only the requested configuration
+- C. Through the cluster API, because the control plane stores the desired state and the reported runtime state
+- D. In the scheduler's memory, which keeps the latest status until the group is placed on another node
+
+### L10 Q6 One manifest, several objects — 2 marks
+
+A manifest in Git describes one deployment with two replicas. After a GitOps agent sends it to the cluster API, the cluster contains a deployment, a replica set, and two pods. Why does one manifest lead to four objects?
+
+- A. Each object type has a controller that fulfils its contract by creating the next objects in the chain.
+- B. The GitOps agent splits the manifest into four parts before it sends them to the cluster API.
+- C. The scheduler copies the object once for every node that has enough free capacity to run it.
+- D. The API server duplicates every object it validates and keeps spare copies in case of failure.
+
+### L10 Q7 Operators as packaged knowledge — 2 marks
+
+A platform team installs an operator into its clusters. The operator adds object types for a database cluster, its backups, and a connection pooler, and application teams then declare a database cluster in a short manifest. Which statement about the operator is most accurate?
+
+- A. It needs no evaluation, because the cluster API validates every object that the operator creates.
+- B. It removes the need for anyone on the team to understand how the database works or fails.
+- C. It works only for software that already runs outside the cluster and is reached through an API.
+- D. It packages expertise like a module or a role, behind custom objects, and its quality must be judged.
+
+### L10 Q8 Queued deployment runs — 2 marks
+
+A repository's deploy pipeline runs on every commit to the main branch: it applies the provisioning code to create or resize a server and then runs a configuration playbook on that server over SSH. Two commits are merged a minute apart. How should the pipeline handle the second deployment?
+
+- A. Start it at once, in parallel with the first, so that each commit reaches the server as soon as possible
+- B. Queue it until the first deployment finishes, because two runs that change the same target would conflict
+- C. Cancel it, because the first deployment picks up the second commit when it applies the code anyway
+- D. Run only its provisioning step, because the configuration playbook already ran in the first deployment
+
+### L10 Q9 One control plane for cloud resources — 4 marks
+
+Several teams share a Kubernetes platform and deliver their applications to it from Git. They also need cloud storage buckets. Today each team creates its buckets with its own provisioning pipeline, and the security rules (an approved region, a naming convention, and buckets only in the team's own area) are copied into every pipeline and drift apart. Which approach best moves these rules to one place?
+
+- A. Keep a pipeline per team and copy the rules once more into each one, because a cluster can manage only containers.
+- B. Let the cluster's GitOps agent create buckets with administrator credentials, since its sync logs show who added each one.
+- C. Add a bucket object type whose controller calls the cloud API, and enforce the rules per namespace in the control plane.
+- D. Have the platform team create all buckets by hand in the cloud console and give each team read access to its buckets.
+
+### L10 Q10 Pull request automation for shared stacks — 4 marks
+
+A team manages shared cloud resources with provisioning code in Git. The security team forbids storing cloud credentials in the hosted CI/CD service. Auditors want to see, for every change, the plan that was reviewed, who asked for it to be applied, and the output of the apply. Several engineers change the same stacks in parallel. Which setup best meets these needs?
+
+- A. A server in the company's own account plans each pull request, locks the stack, applies on a comment, and posts the output there.
+- B. A hosted pipeline applies each commit to the main branch, using cloud credentials stored as secrets in the CI/CD service.
+- C. Engineers plan and apply from their laptops with personal credentials and paste the output into the pull request afterwards.
+- D. A server applies each direct commit to the main branch at once, so that no pull request review slows the engineers down.

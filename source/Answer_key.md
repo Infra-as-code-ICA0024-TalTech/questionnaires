@@ -1,8 +1,8 @@
 # ICA0024 Infrastructure as Code
 
-## Answer key and marking guidance for Lectures 1 to 9
+## Answer key and marking guidance for Lectures 1 to 10
 
-**Instructor copy.** The student questionnaire contains 89 single-answer multiple-choice questions, 10 per lecture worth **20 marks** each, except Lecture 9 with 9 questions worth **18 marks**. In each lecture, Q1-Q4 carry 1 mark each, Q5-Q8 carry 2, and Q9-Q10 carry 4; in Lecture 9, Q5-Q7 carry 2 and Q8-Q9 carry 4. Scenarios also use multiple-choice answers.
+**Instructor copy.** The student questionnaire contains 99 single-answer multiple-choice questions, 10 per lecture worth **20 marks** each, except Lecture 9 with 9 questions worth **18 marks**. In each lecture, Q1-Q4 carry 1 mark each, Q5-Q8 carry 2, and Q9-Q10 carry 4; in Lecture 9, Q5-Q7 carry 2 and Q8-Q9 carry 4. Scenarios also use multiple-choice answers.
 
 Award the full question value for the correct choice and zero otherwise, with no negative marking. Explanations below provide feedback; students do not submit free-form answers. Questions assess principles, responsibilities, and design trade-offs without requiring product syntax. The [source map](Source_map.md) identifies the lecture concepts behind each question. Any pass threshold should follow the course assessment policy.
 
@@ -380,6 +380,48 @@ In GitOps, self-service means pull requests to the owning team's repository inst
 
 The owning team stays responsible for the complex internals of its layer, but changes that other teams need often should be easy to make: simple interface files such as YAML or JSON in the repository, sometimes a separate repository or a self-service portal, changed through pull requests that the owners' pipeline checks. In one real case, batch jobs moved into a repository that the data warehouse team could change under policy and security checks, which ended the waiting. A shared repository without owners, private copies, and tickets for every change each lose either control or flow.
 
+## Lecture 10 GitOps delivery and Kubernetes as a control plane
+
+### L10 Q1 Answer C — 1 mark
+
+The network module hides subnets, routes, and security groups, and the cluster module creates close to a hundred resources of different kinds, yet each call is only a few dozen lines. Inputs such as the network, the subnets, public access to the cluster API, and administrator permissions, plus add-ons such as DNS and network proxy components, are the extension points. The cloud provider still operates the control plane of the managed service; the module only configures it. Resources created by modules are recorded in state like any others, and a community module still needs a quality assessment before it is adopted.
+
+### L10 Q2 Answer A — 1 mark
+
+The containers run the workload, the persistent volume claim requests a disk, and the service routes network traffic: the same compute, storage, and networking pillars, expressed as cluster objects. It is still infrastructure as code, packaged here as a Helm chart; only the target is different, a container orchestration platform rather than a cloud API or a server. The cluster hides the machines, but storage and networking still have to be declared.
+
+### L10 Q3 Answer D — 1 mark
+
+In Argo CD, each mapping is an Application resource that names where the code comes from, a repository path or a Helm chart, and the cluster it is deployed to; an agent can even deploy to a cluster other than its own. Defining these resources in code puts the agent's configuration under the same review and history as everything else. The web interface is useful for seeing what was synced and how the deployed objects relate, not as the place to configure. Settings entered through the interface, applied once from a laptop, or registered by the applications themselves leave no reviewed record in Git.
+
+### L10 Q4 Answer B — 1 mark
+
+A configuration tool works with just the code and the server. Kubernetes adds a control plane: an HTTP API server validates each object, such as a pod description, and stores valid ones in a database, usually etcd, as the desired state; the scheduler, the controllers, and the agent on each node then make the cluster match. The worker nodes are created from the same image and join the cluster, so they need little individual configuration. Clients never configure the nodes directly.
+
+### L10 Q5 Answer C — 2 marks
+
+The API server stores the submitted objects as the desired state. The kubelet, the agent on each node, starts the containers through the container engine and reports their runtime state, such as running, stopped, or failing to start, which is stored next to the desired state. Both can be read through the same API at any time, which a configuration tool working directly on servers does not offer. The scheduler only chooses the node for a new pod, and Git holds the desired configuration, not the runtime status.
+
+### L10 Q6 Answer A — 2 marks
+
+Built-in controllers, run by the controller manager, implement each object's contract and life cycle: the deployment controller creates a replica set, the replica set controller creates the pods, and the kubelet on the chosen nodes starts their containers. One parent object therefore produces a graph of child objects, which the resource tree of a GitOps agent such as Argo CD can show. The same pattern lets an organization add its own object types with its own controllers, so an object does not have to start a container at all.
+
+### L10 Q7 Answer D — 2 marks
+
+An operator adds custom object types together with the controller logic behind them, so a difficult task, such as running a database cluster with scheduled backups, issuing certificates, or managing message-queue topics, becomes a declarative object sent to the cluster API. It is the same idea as a Terraform module or an Ansible role, packaged as a plug-in to the control plane. Operators are written by people, so, as with modules, the team must check how well an operator is maintained and must still understand what it manages. API validation checks an object's structure, not the operator's quality, and some operators exist only inside clusters.
+
+### L10 Q8 Answer B — 2 marks
+
+Both runs change the same server and the same recorded state, so running them at the same time can make them conflict; queuing the deployment runs applies the commits one after another. Each run checks out the commit that started it, so cancelling the second run, or skipping part of it, leaves the infrastructure out of step with the code. In this push model the pipeline connects to the cloud API and to the server with its own credentials, checks such as formatting, validation, and policies run before the deployment, and changing the infrastructure becomes a matter of committing code.
+
+### L10 Q9 Answer C — 4 marks
+
+The Kubernetes control plane is extensible: tools such as Crossplane install provider controllers, so a bucket declared as a manifest makes a controller call the cloud API to create it, and deleting the object deletes the bucket. Because every request goes through one API, role-based access control per namespace and admission hooks can let a team create only buckets in its own namespace, with the approved naming and region, and block everything else centrally rather than in each pipeline. This is Kubernetes used as a universal control plane, a platform for platforms rather than only a container orchestrator. Copying rules into every pipeline keeps the drift, broad agent credentials remove the controls, and creating buckets by hand gives up both code and self-service.
+
+### L10 Q10 Answer A — 4 marks
+
+This is pull request automation, as provided by Atlantis. The automation server, not the hosted CI/CD service, holds the cloud credentials; it observes the repository, plans each pull request, and applies it when someone asks in a pull request comment, which turns the push model into a pull model. The pull request then records who did what and why, together with every plan and apply log, and the lock on the project stops a second pull request from planning the same stack until the first is finished. The hosted CI/CD service can still run formatting, validation, and linting checks. Storing credentials in the CI/CD service breaks the security rule, laptop runs leave an incomplete record, and the server reacts only to pull requests, not to direct commits.
+
 ## Interpreting the results
 
 | Questions | Understanding to revisit |
@@ -398,5 +440,6 @@ The owning team stays responsible for the complex internals of its layer, but ch
 | L7 | Modules as products, providers versus modules, testing, linting, and policy checks |
 | L8 | Module versioning, releases, and interface design |
 | L9 | GitOps principles, pull and push delivery, cross-team pull requests, pipelines as guardrails, and repository ownership |
+| L10 | Managed clusters from modules, GitOps agents configured as code, the Kubernetes control plane, controllers and operators, central policy, queued push pipelines, and pull request automation |
 
 For an oral follow-up, change one assumption in a scenario and ask the student to explain how the design or outcome changes. Assess transferable reasoning rather than recall of a command or a demo file.

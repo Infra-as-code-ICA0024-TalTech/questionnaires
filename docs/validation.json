@@ -1,6 +1,6 @@
 {
-  "questions": 89,
-  "total_marks": 178,
+  "questions": 99,
+  "total_marks": 198,
   "moodle_live_import_tested": false,
   "lectures": [
     {
@@ -65,11 +65,18 @@
       "multichoice": 9,
       "essay": 0,
       "marks": 18
+    },
+    {
+      "lecture": 10,
+      "questions": 10,
+      "multichoice": 10,
+      "essay": 0,
+      "marks": 20
     }
   ],
   "self_check": {
-    "questions": 89,
-    "lectures": 9,
-    "bytes": 217837
+    "questions": 99,
+    "lectures": 10,
+    "bytes": 246561
   }
 }

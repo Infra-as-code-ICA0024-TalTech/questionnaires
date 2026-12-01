@@ -18,7 +18,8 @@ TITLES = {1: 'Infrastructure as Code concepts', 2: 'Images and machine initializ
           6: 'Choosing cloud deployment options',
           7: 'Modules, testing, and automated quality checks',
           8: 'Module versioning and interface design',
-          9: 'GitOps, pipelines, and team workflows'}
+          9: 'GitOps, pipelines, and team workflows',
+          10: 'GitOps delivery and Kubernetes as a control plane'}
 
 # Questions and marks per lecture; Lecture 9 lost its release-versus-deploy question.
 COUNTS = {n: 10 for n in TITLES} | {9: 9}

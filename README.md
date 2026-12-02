@@ -24,7 +24,7 @@ Each lecture contains **10 single-answer multiple-choice questions worth 20 mark
 | 10: GitOps delivery and Kubernetes as a control plane | [XML](moodle/lecture-10.xml) |
 | 11: Monitoring as code and service level objectives | [XML](moodle/lecture-11.xml) |
 
-The editable sources are [Student_questionnaire.md](source/Student_questionnaire.md) and [Answer_key.md](source/Answer_key.md). The [source map](source/Source_map.md) records lecture review windows and the concepts applied in each scenario. [data/questions.json](data/questions.json) provides the same question IDs, choices, correct answers, points, and marking guidance in a structured form, generated with the self-check page.
+The editable sources are [Student_questionnaire.md](source/Student_questionnaire.md) and [Answer_key.md](source/Answer_key.md). [data/questions.json](data/questions.json) provides the same question IDs, choices, correct answers, points, and marking guidance in a structured form, generated with the self-check page.
 
 **Solutions included:** XML files, the answer key, `data/questions.json`, and the self-check page contain solutions. Only the student questionnaire excludes the answers. Organization members can read this repository under the existing permissions; this is intentional for the work in progress. See [GitHub access](docs/github-access.md).
 

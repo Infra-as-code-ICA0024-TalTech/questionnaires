@@ -4,7 +4,7 @@
 
 **Instructor copy.** The student questionnaire contains 109 single-answer multiple-choice questions, 10 per lecture worth **20 marks** each, except Lecture 9 with 9 questions worth **18 marks**. In each lecture, Q1-Q4 carry 1 mark each, Q5-Q8 carry 2, and Q9-Q10 carry 4; in Lecture 9, Q5-Q7 carry 2 and Q8-Q9 carry 4. Scenarios also use multiple-choice answers.
 
-Award the full question value for the correct choice and zero otherwise, with no negative marking. Explanations below provide feedback; students do not submit free-form answers. Questions assess principles, responsibilities, and design trade-offs without requiring product syntax. The [source map](Source_map.md) identifies the lecture concepts behind each question. Any pass threshold should follow the course assessment policy.
+Award the full question value for the correct choice and zero otherwise, with no negative marking. Explanations below provide feedback; students do not submit free-form answers. Questions assess principles, responsibilities, and design trade-offs without requiring product syntax. Any pass threshold should follow the course assessment policy.
 
 ## Lecture 1 Infrastructure as Code concepts
 

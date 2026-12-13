@@ -464,6 +464,48 @@ Dashboards must show what the system needs to be alive from the end user's point
 
 The burn rate measures how fast the error budget is spent: a burn rate of 1 uses up exactly the whole budget at the end of the window, while 14.4 spends 2% of a 30-day budget in one hour. Multi-window alerts page only when both a long window, such as an hour, and a short window, such as five minutes, show a fast burn, and open a ticket when a slower burn persists over longer windows. The long window confirms that budget is really being lost, and the short window lets the alert stop soon after the problem is fixed. A higher fixed threshold misses slow but costly leaks, resource alerts describe causes rather than symptoms users feel, and a monthly review reacts far too late.
 
+## Lecture 12 Policy as code, security checks, and secrets
+
+### L12 Q1 Answer C — 1 mark
+
+Policies can be checked in two ways. Static checks read the code, on a laptop or in a pipeline, and find what is visible from the code alone: a violated policy, a security mistake, or bad formatting. Runtime policies are enforced by an engine in the running system and block a forbidden action at the moment someone tries it: a firewall drops traffic to a closed port, cloud security groups and IAM policies decide which traffic and which API calls are allowed, and Kubernetes RBAC and admission engines such as Kyverno or OPA Gatekeeper decide which objects may be created or changed. The code alone is not enough when a system combines components from different teams, vendors, and authors, and runtime engines also catch changes that never went through the repository. The two complement each other; static checks find far more than formatting, and the same idea applies to application and infrastructure code.
+
+### L12 Q2 Answer A — 1 mark
+
+After every outage or security problem, the question is how to prevent it in the future. If the lesson becomes code, as a policy, a test, a verification, or a monitoring alert, the knowledge is kept and checked on every change; if the team just fixes it and forgets, the knowledge is lost. Requiring IMDSv2 tokens on cloud servers is such a case: recommended by the provider, not enabled by default, and costly to debug. Provisioning tools create whatever the code describes and do not manage every provider's peculiarities, linters mostly catch formatting and obvious issues rather than team-specific rules, and people and AI agents repeat mistakes that are only written down or remembered. A policy stops them early in the process.
+
+### L12 Q3 Answer D — 1 mark
+
+A tag such as latest, or no tag at all, does not identify one specific image. If someone pushes another image under that tag, for example an attacker who gained access to the registry or a colleague who pushed an untested build from a development environment, the cluster can pull and run it without anybody noticing. Pinning a version, ideally together with the image digest, makes every deployment run exactly the image that was reviewed and tested. Mutable tags are allowed by registries and clusters, and the risk is not download time but losing control over what actually runs.
+
+### L12 Q4 Answer B — 1 mark
+
+For small projects, a simple and effective approach is to keep secrets in version control only in encrypted form, for example with SOPS and keys from a cloud key management service or a vault such as HashiCorp Vault or Ansible Vault. Only specific people and the automation that deploys the code can decrypt them, while the encrypted files are versioned with the code. Plain text in a private repository is readable by everyone with access, in every clone and backup, and stays in the history; hard-coded secrets are still found in the repositories of large companies within seconds. Base64 is an encoding that anyone can reverse, and a branch that is never merged is still part of the repository.
+
+### L12 Q5 Answer B — 2 marks
+
+A pre-commit hook is a script that Git runs before a commit is recorded. It gives the fastest feedback: it can format the code, run the policy tests when policies change, and block a commit that contains a secret before it ever enters the history. Hooks are installed locally, though: each developer has to install them, and they can be skipped, so they cannot be fully enforced. The pipeline runs the same checks again on every change, and when its checks are required before a merge, a change that breaks a policy or leaks a secret fails before it is applied. That makes the pipeline the real gate; running the same commands locally and in the pipeline keeps their results consistent.
+
+### L12 Q6 Answer D — 2 marks
+
+Policies are code, so they can define exceptions, such as a database that is not encrypted because it holds only public data. An exception should be as narrow as possible, one rule and one resource, and visible: kept in version control with its reason and approver, reviewed in a pull request, and traceable in the history. An expiry date makes the policy apply again automatically, so nothing stays open "temporarily" forever. The same applies to built-in checks that do not fit the context, such as cross-region replication or access logging that only costs money: they are skipped with a recorded reason. Letting the step fail hides every other violation, removing the rule exposes all projects, and refusing every exception pushes teams to bypass the checks or forces needless spending.
+
+### L12 Q7 Answer A — 2 marks
+
+A deny fails the check and blocks the change; a warning is reported, for example in the pull request, but does not block. A deny suits something that must never be merged, and a warning suits something a reviewer should look at because it is sometimes right. A new rule can start as a warning for some time, showing how often it fires while existing code is fixed, and then become a deny. The rule itself supports least privilege: a statement allowing every action means that anyone who obtains the credentials can do everything with those resources, including deleting them. An immediate deny blocks unrelated work across all teams, a wiki rule is forgotten, and finding violations only at runtime is late and leaves the code wrong.
+
+### L12 Q8 Answer C — 2 marks
+
+Policies are code, so they can have bugs: a rule that never fires gives false confidence, and a rule that fires on correct code blocks every team that uses the package. Unit tests, often written in the same policy language, feed each rule small examples that must be denied and examples that must pass, so the behavior of each policy is checked before it is applied to a large number of projects. They run quickly and can run in the pre-commit hook and the pipeline whenever policies change. The tests do not replace evaluating the policies against each project's code, engines do not require them, and they verify behavior rather than speed.
+
+### L12 Q9 Answer D — 4 marks
+
+Policies can be packaged and reused like modules and roles. A compliance team defines the mandatory rules once, versions and tests them, and every repository runs the same package in its pipeline and commit hooks, so all teams get the same feedback and the organization knows where compliance stands. With 150 projects this is the only practical way to control a large fleet; for a single small project it would be overkill. Evaluating Terraform rules against the plan sees what scanning the source cannot: variable values, provider-wide default tags, and the region the provider will actually use. Built-in libraries catch generic mistakes such as public buckets, but they do not know the organization's regions or tag names. Copies drift apart, and a quarterly audit finds violations only after they were deployed; runtime controls in the accounts complement, not replace, the pipeline checks.
+
+### L12 Q10 Answer B — 4 marks
+
+The required pipeline checks are the real gate: hooks can be skipped, but a change that fails the checks must not be merged or applied, however urgent it is. The open SSH port and the public bucket must be fixed in the code; public buckets have exposed entire infrastructure states with their secrets. The key is already on the shared server, and anything committed stays in the Git history, where it can always be retrieved even after a later commit deletes it. The key must therefore be rotated. Removing it from history means rewriting the history and force-pushing, which is tedious and affects everyone who has a copy, which is why secret scanning belongs in the pre-commit hook as well as in the pipeline. Exceptions are for justified, approved cases with an expiry, not for shipping a leak, and disabling the pipeline's scan removes the only check that cannot be skipped.
+
 ## Interpreting the results
 
 | Questions | Understanding to revisit |
@@ -484,5 +526,6 @@ The burn rate measures how fast the error budget is spent: a burn rate of 1 uses
 | L9 | GitOps principles, pull and push delivery, cross-team pull requests, pipelines as guardrails, and repository ownership |
 | L10 | Managed clusters from modules, GitOps agents configured as code, the Kubernetes control plane, controllers and operators, central policy, queued push pipelines, and pull request automation |
 | L11 | Monitoring as code, exposing and storing metrics, RED and USE views, business dashboards, SLIs, SLOs, SLAs, error budgets, and alerting on system health |
+| L12 | Static and runtime policies, policy as code and its tests, deny and warn, exceptions, pre-commit hooks and the pipeline gate, secret leaks, and encrypted secrets |
 
 For an oral follow-up, change one assumption in a scenario and ask the student to explain how the design or outcome changes. Assess transferable reasoning rather than recall of a command or a demo file.

@@ -1,0 +1,634 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/ICA0024/Lecture 12</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L12 Q1 Static and runtime checks</text>
+    </name>
+    <idnumber>L12-Q1</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A team checks its infrastructure code with policy tools on laptops and in its pipeline, before anything is deployed. Why does it still need runtime policies, such as firewall rules, IAM policies, or Kubernetes admission rules?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Policies can be checked in two ways. Static checks read the code, on a laptop or in a pipeline, and find what is visible from the code alone: a violated policy, a security mistake, or bad formatting. Runtime policies are enforced by an engine in the running system and block a forbidden action at the moment someone tries it: a firewall drops traffic to a closed port, cloud security groups and IAM policies decide which traffic and which API calls are allowed, and Kubernetes RBAC and admission engines such as Kyverno or OPA Gatekeeper decide which objects may be created or changed. The code alone is not enough when a system combines components from different teams, vendors, and authors, and runtime engines also catch changes that never went through the repository. The two complement each other; static checks find far more than formatting, and the same idea applies to application and infrastructure code.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Static checks can only report formatting problems, so all security rules have to be enforced in the running system.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Runtime policies replace static checks, so once they are in place the pipeline checks can safely be removed.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Code alone is not enough when parts from many teams and vendors combine; runtime engines block forbidden actions as they happen.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Runtime policies apply only to application code, while infrastructure code is fully covered by its static checks.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-12</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L12 Q2 Learning from an incident</text>
+    </name>
+    <idnumber>L12-Q2</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A team spent hours debugging an outage caused by a cloud setting that the provider recommends but does not enable by default. The fix is one line. What should the team do so that the mistake is not repeated?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>After every outage or security problem, the question is how to prevent it in the future. If the lesson becomes code, as a policy, a test, a verification, or a monitoring alert, the knowledge is kept and checked on every change; if the team just fixes it and forgets, the knowledge is lost. Requiring IMDSv2 tokens on cloud servers is such a case: recommended by the provider, not enabled by default, and costly to debug. Provisioning tools create whatever the code describes and do not manage every provider's peculiarities, linters mostly catch formatting and obvious issues rather than team-specific rules, and people and AI agents repeat mistakes that are only written down or remembered. A policy stops them early in the process.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Codify the lesson as a policy or test that runs on every change, so that people and AI agents are stopped early.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Describe the fix in the incident report, so that engineers can look it up the next time the same outage happens.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Rely on the engineer who found the problem to remember the setting and point it out in later code reviews.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Wait for the provisioning tool to warn about it, since it checks the provider's recommendations on every run.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-12</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L12 Q3 Unpinned container images</text>
+    </name>
+    <idnumber>L12-Q3</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A policy flags Kubernetes deployments whose container image uses the tag latest or no tag at all. Which risk does this policy address?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>A tag such as latest, or no tag at all, does not identify one specific image. If someone pushes another image under that tag, for example an attacker who gained access to the registry or a colleague who pushed an untested build from a development environment, the cluster can pull and run it without anybody noticing. Pinning a version, ideally together with the image digest, makes every deployment run exactly the image that was reviewed and tested. Mutable tags are allowed by registries and clusters, and the risk is not download time but losing control over what actually runs.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>The cluster downloads the image again on every start, which slows down deployments and raises network costs.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Images without a version cannot be scanned for vulnerabilities, so the registry refuses to store them at all.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>The cluster rejects images without a version number, so the deployment fails on its very first rollout.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>The cluster can silently run a different image, such as a malicious or untested one pushed under that tag.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-12</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L12 Q4 Secrets kept in a repository</text>
+    </name>
+    <idnumber>L12-Q4</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A small team wants to keep the passwords and keys its infrastructure needs in the same Git repository as its code. Which approach fits best?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>For small projects, a simple and effective approach is to keep secrets in version control only in encrypted form, for example with SOPS and keys from a cloud key management service or a vault such as HashiCorp Vault or Ansible Vault. Only specific people and the automation that deploys the code can decrypt them, while the encrypted files are versioned with the code. Plain text in a private repository is readable by everyone with access, in every clone and backup, and stays in the history; hard-coded secrets are still found in the repositories of large companies within seconds. Base64 is an encoding that anyone can reverse, and a branch that is never merged is still part of the repository.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Store them in plain text, because a private repository is visible only to the members of the team.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Store them only encrypted, with keys from a key service or vault, so that only chosen people can decrypt them.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Store them encoded, for example in Base64, so that they cannot be read at a glance during code reviews.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Store them on a separate branch that is never merged, so that they stay out of the main branch's history.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-12</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L12 Q5 Hooks and the pipeline</text>
+    </name>
+    <idnumber>L12-Q5</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>Developers install pre-commit hooks that format the code, run the policy tests, and scan staged changes for secrets. Why should the pipeline run the same checks again?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>A pre-commit hook is a script that Git runs before a commit is recorded. It gives the fastest feedback: it can format the code, run the policy tests when policies change, and block a commit that contains a secret before it ever enters the history. Hooks are installed locally, though: each developer has to install them, and they can be skipped, so they cannot be fully enforced. The pipeline runs the same checks again on every change, and when its checks are required before a merge, a change that breaks a policy or leaks a secret fails before it is applied. That makes the pipeline the real gate; running the same commands locally and in the pipeline keeps their results consistent.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Hooks can only format code; scanning for secrets and evaluating policies is possible only on a build server.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Hooks run locally, must be installed by every developer, and can be skipped, so only the pipeline can block a merge.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>The pipeline runs the checks faster than a laptop, so hooks are only a temporary measure until a pipeline exists.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Running every check twice lets the team compare the results and find out which copy of each tool is broken.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-12</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L12 Q6 An exception to a policy</text>
+    </name>
+    <idnumber>L12-Q6</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>An organization's policy requires every database to have encrypted storage. One database holds only public data and, during a three-month migration, must stay unencrypted, so the pipeline fails on it. Which approach fits best?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Policies are code, so they can define exceptions, such as a database that is not encrypted because it holds only public data. An exception should be as narrow as possible, one rule and one resource, and visible: kept in version control with its reason and approver, reviewed in a pull request, and traceable in the history. An expiry date makes the policy apply again automatically, so nothing stays open "temporarily" forever. The same applies to built-in checks that do not fit the context, such as cross-region replication or access logging that only costs money: they are skipped with a recorded reason. Letting the step fail hides every other violation, removing the rule exposes all projects, and refusing every exception pushes teams to bypass the checks or forces needless spending.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Mark the policy step in this pipeline as allowed to fail, so that the migration can proceed while the results stay visible.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Remove the encryption rule from the shared policy package until the migration is over, and then add it back.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Encrypt the database anyway, because a policy that allows any exception is no longer a real control.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Record an exception in version control for that rule and that database only, with a reason, an approver, and an expiry date.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-12</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L12 Q7 Introducing a new rule</text>
+    </name>
+    <idnumber>L12-Q7</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A security team writes a new rule that flags IAM statements allowing every action of a service, such as all storage actions. Some existing stacks use such statements, a few of them for good reasons. How should the rule be introduced?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>A deny fails the check and blocks the change; a warning is reported, for example in the pull request, but does not block. A deny suits something that must never be merged, and a warning suits something a reviewer should look at because it is sometimes right. A new rule can start as a warning for some time, showing how often it fires while existing code is fixed, and then become a deny. The rule itself supports least privilege: a statement allowing every action means that anyone who obtains the credentials can do everything with those resources, including deleting them. An immediate deny blocks unrelated work across all teams, a wiki rule is forgotten, and finding violations only at runtime is late and leaves the code wrong.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Start it as a warning that shows in reviews without blocking, fix the existing code, then make it a deny that fails the pipeline.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Make it a deny in every pipeline at once, so that all teams must fix their stacks before their next change can be merged.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Publish it on the wiki only, because a rule that some stacks legitimately break cannot be checked automatically.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Enforce it only at runtime in the production account, so that pipelines are never blocked by a rule still being tuned.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-12</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L12 Q8 Testing the policies</text>
+    </name>
+    <idnumber>L12-Q8</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A compliance team maintains a package of policies that many repositories use. Why does it also write unit tests for the policies themselves, with inputs that should pass and inputs that should fail?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Policies are code, so they can have bugs: a rule that never fires gives false confidence, and a rule that fires on correct code blocks every team that uses the package. Unit tests, often written in the same policy language, feed each rule small examples that must be denied and examples that must pass, so the behavior of each policy is checked before it is applied to a large number of projects. They run quickly and can run in the pre-commit hook and the pipeline whenever policies change. The tests do not replace evaluating the policies against each project's code, engines do not require them, and they verify behavior rather than speed.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Policy engines refuse to load a rule that has no tests, so the tests are needed to publish the package at all.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Tested policies are known to be correct, so the projects can skip running them against their own code.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Policies are code and can be wrong; tests show that each rule fires on bad input and passes on good input.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Tests measure how long each rule takes to evaluate, so that slow rules can be removed before they delay pipelines.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-12</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L12 Q9 Rules for many projects</text>
+    </name>
+    <idnumber>L12-Q9</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>A company runs 50 Terraform projects and 100 Kubernetes projects, owned by many teams. For its security certification, the compliance team requires that resources are created only in three EU regions, carry an Owner tag, include no public storage buckets, and grant no wildcard permissions. Teams often set the region and tags through variables and provider-wide defaults rather than on each resource. Which design fits best?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Policies can be packaged and reused like modules and roles. A compliance team defines the mandatory rules once, versions and tests them, and every repository runs the same package in its pipeline and commit hooks, so all teams get the same feedback and the organization knows where compliance stands. With 150 projects this is the only practical way to control a large fleet; for a single small project it would be overkill. Evaluating Terraform rules against the plan sees what scanning the source cannot: variable values, provider-wide default tags, and the region the provider will actually use. Built-in libraries catch generic mistakes such as public buckets, but they do not know the organization's regions or tag names. Copies drift apart, and a quarterly audit finds violations only after they were deployed; runtime controls in the accounts complement, not replace, the pipeline checks.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>4</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Let each team copy the rules into its own repository and adapt them, so that every team owns and understands its own checks.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Rely only on a scanner's built-in library, since its rules are maintained by experts who follow the cloud provider full time.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Audit the cloud accounts every quarter and open a ticket for each violation found, so that the pipelines stay fast.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Publish the rules as a versioned, tested policy package run by every pipeline, checking Terraform plans, not only source.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-12</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+      <tag>
+        <text>practical-scenario</text>
+      </tag>
+    </tags>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L12 Q10 A key in a pull request</text>
+    </name>
+    <idnumber>L12-Q10</idnumber>
+    <questiontext format="html">
+      <text><![CDATA[<p>On a Friday evening, a developer opens an urgent pull request that opens SSH to the whole internet "for debugging", makes a storage bucket public for a partner, and puts a cloud access key in a server's startup script. The pre-commit hook was skipped, the branch with the key is on the shared Git server, and the required pipeline checks fail. The developer asks to merge anyway and promises to delete the key in a follow-up commit. Which response fits best?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>The required pipeline checks are the real gate: hooks can be skipped, but a change that fails the checks must not be merged or applied, however urgent it is. The open SSH port and the public bucket must be fixed in the code; public buckets have exposed entire infrastructure states with their secrets. The key is already on the shared server, and anything committed stays in the Git history, where it can always be retrieved even after a later commit deletes it. The key must therefore be rotated. Removing it from history means rewriting the history and force-pushing, which is tedious and affects everyone who has a copy, which is why secret scanning belongs in the pre-commit hook as well as in the pipeline. Exceptions are for justified, approved cases with an expiry, not for shipping a leak, and disabling the pipeline's scan removes the only check that cannot be skipped.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>4</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Merge now and delete the key in the next commit, since the history will then show that the problem was fixed quickly.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Block the merge until the checks pass, rotate the key, and clean it from history; a later commit does not remove it.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Add exceptions for the failing rules so that the urgent change can ship, and remove the exceptions after the weekend.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Disable secret scanning in the pipeline, since it duplicates the pre-commit hook and is what blocks this urgent change.</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[]]></text>
+      </feedback>
+    </answer>
+    <correctfeedback format="html">
+      <text><![CDATA[]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[]]></text>
+    </incorrectfeedback>
+    <tags>
+      <tag>
+        <text>ICA0024</text>
+      </tag>
+      <tag>
+        <text>lecture-12</text>
+      </tag>
+      <tag>
+        <text>multiple-choice</text>
+      </tag>
+      <tag>
+        <text>practical-scenario</text>
+      </tag>
+    </tags>
+  </question>
+</quiz>

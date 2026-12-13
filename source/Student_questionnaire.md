@@ -1010,3 +1010,95 @@ A service has an objective of 99.5% good requests over 30 days. Its only alert f
 - B. Replace the alert with CPU and memory alerts on each server, since they show load before errors appear.
 - C. Alert on how fast the budget is spent, over a long and a short window together: fast burns page, slow ones open a ticket.
 - D. Check the objective once at the end of each 30-day period and discuss any missed target in a team review.
+
+## Lecture 12 Policy as code, security checks, and secrets
+
+### L12 Q1 Static and runtime checks — 1 mark
+
+A team checks its infrastructure code with policy tools on laptops and in its pipeline, before anything is deployed. Why does it still need runtime policies, such as firewall rules, IAM policies, or Kubernetes admission rules?
+
+- A. Static checks can only report formatting problems, so all security rules have to be enforced in the running system.
+- B. Runtime policies replace static checks, so once they are in place the pipeline checks can safely be removed.
+- C. Code alone is not enough when parts from many teams and vendors combine; runtime engines block forbidden actions as they happen.
+- D. Runtime policies apply only to application code, while infrastructure code is fully covered by its static checks.
+
+### L12 Q2 Learning from an incident — 1 mark
+
+A team spent hours debugging an outage caused by a cloud setting that the provider recommends but does not enable by default. The fix is one line. What should the team do so that the mistake is not repeated?
+
+- A. Codify the lesson as a policy or test that runs on every change, so that people and AI agents are stopped early.
+- B. Describe the fix in the incident report, so that engineers can look it up the next time the same outage happens.
+- C. Rely on the engineer who found the problem to remember the setting and point it out in later code reviews.
+- D. Wait for the provisioning tool to warn about it, since it checks the provider's recommendations on every run.
+
+### L12 Q3 Unpinned container images — 1 mark
+
+A policy flags Kubernetes deployments whose container image uses the tag latest or no tag at all. Which risk does this policy address?
+
+- A. The cluster downloads the image again on every start, which slows down deployments and raises network costs.
+- B. Images without a version cannot be scanned for vulnerabilities, so the registry refuses to store them at all.
+- C. The cluster rejects images without a version number, so the deployment fails on its very first rollout.
+- D. The cluster can silently run a different image, such as a malicious or untested one pushed under that tag.
+
+### L12 Q4 Secrets kept in a repository — 1 mark
+
+A small team wants to keep the passwords and keys its infrastructure needs in the same Git repository as its code. Which approach fits best?
+
+- A. Store them in plain text, because a private repository is visible only to the members of the team.
+- B. Store them only encrypted, with keys from a key service or vault, so that only chosen people can decrypt them.
+- C. Store them encoded, for example in Base64, so that they cannot be read at a glance during code reviews.
+- D. Store them on a separate branch that is never merged, so that they stay out of the main branch's history.
+
+### L12 Q5 Hooks and the pipeline — 2 marks
+
+Developers install pre-commit hooks that format the code, run the policy tests, and scan staged changes for secrets. Why should the pipeline run the same checks again?
+
+- A. Hooks can only format code; scanning for secrets and evaluating policies is possible only on a build server.
+- B. Hooks run locally, must be installed by every developer, and can be skipped, so only the pipeline can block a merge.
+- C. The pipeline runs the checks faster than a laptop, so hooks are only a temporary measure until a pipeline exists.
+- D. Running every check twice lets the team compare the results and find out which copy of each tool is broken.
+
+### L12 Q6 An exception to a policy — 2 marks
+
+An organization's policy requires every database to have encrypted storage. One database holds only public data and, during a three-month migration, must stay unencrypted, so the pipeline fails on it. Which approach fits best?
+
+- A. Mark the policy step in this pipeline as allowed to fail, so that the migration can proceed while the results stay visible.
+- B. Remove the encryption rule from the shared policy package until the migration is over, and then add it back.
+- C. Encrypt the database anyway, because a policy that allows any exception is no longer a real control.
+- D. Record an exception in version control for that rule and that database only, with a reason, an approver, and an expiry date.
+
+### L12 Q7 Introducing a new rule — 2 marks
+
+A security team writes a new rule that flags IAM statements allowing every action of a service, such as all storage actions. Some existing stacks use such statements, a few of them for good reasons. How should the rule be introduced?
+
+- A. Start it as a warning that shows in reviews without blocking, fix the existing code, then make it a deny that fails the pipeline.
+- B. Make it a deny in every pipeline at once, so that all teams must fix their stacks before their next change can be merged.
+- C. Publish it on the wiki only, because a rule that some stacks legitimately break cannot be checked automatically.
+- D. Enforce it only at runtime in the production account, so that pipelines are never blocked by a rule still being tuned.
+
+### L12 Q8 Testing the policies — 2 marks
+
+A compliance team maintains a package of policies that many repositories use. Why does it also write unit tests for the policies themselves, with inputs that should pass and inputs that should fail?
+
+- A. Policy engines refuse to load a rule that has no tests, so the tests are needed to publish the package at all.
+- B. Tested policies are known to be correct, so the projects can skip running them against their own code.
+- C. Policies are code and can be wrong; tests show that each rule fires on bad input and passes on good input.
+- D. Tests measure how long each rule takes to evaluate, so that slow rules can be removed before they delay pipelines.
+
+### L12 Q9 Rules for many projects — 4 marks
+
+A company runs 50 Terraform projects and 100 Kubernetes projects, owned by many teams. For its security certification, the compliance team requires that resources are created only in three EU regions, carry an Owner tag, include no public storage buckets, and grant no wildcard permissions. Teams often set the region and tags through variables and provider-wide defaults rather than on each resource. Which design fits best?
+
+- A. Let each team copy the rules into its own repository and adapt them, so that every team owns and understands its own checks.
+- B. Rely only on a scanner's built-in library, since its rules are maintained by experts who follow the cloud provider full time.
+- C. Audit the cloud accounts every quarter and open a ticket for each violation found, so that the pipelines stay fast.
+- D. Publish the rules as a versioned, tested policy package run by every pipeline, checking Terraform plans, not only source.
+
+### L12 Q10 A key in a pull request — 4 marks
+
+On a Friday evening, a developer opens an urgent pull request that opens SSH to the whole internet "for debugging", makes a storage bucket public for a partner, and puts a cloud access key in a server's startup script. The pre-commit hook was skipped, the branch with the key is on the shared Git server, and the required pipeline checks fail. The developer asks to merge anyway and promises to delete the key in a follow-up commit. Which response fits best?
+
+- A. Merge now and delete the key in the next commit, since the history will then show that the problem was fixed quickly.
+- B. Block the merge until the checks pass, rotate the key, and clean it from history; a later commit does not remove it.
+- C. Add exceptions for the failing rules so that the urgent change can ship, and remove the exceptions after the weekend.
+- D. Disable secret scanning in the pipeline, since it duplicates the pre-commit hook and is what blocks this urgent change.
